@@ -31,8 +31,8 @@ sealed bars, naive vs witnessed FC, verdict, tier.
 - The **replicated core** (routing + replication/coordination): the vacuity result
   reproduced across six independent data substrates and two witness kinds
   (LSN/oplog/zxid). The umbrella rests here.
-- The **demonstrated wing** (cellular): the certificate ages under a *physical*
-  coherence process, HARQ-witnessed, on standards-grade LDPC. One of its cells is
+- The **demonstrated wing** (cellular): the certificate ages under a simulated physical
+  coherence process (TR 38.901 fading in Sionna), HARQ-witnessed, on standards-grade LDPC. One of its cells is
   scope-corrected and is kept as a negative: the AICSI reconstruction-vs-consumer
   dissociation did not survive the community-standard substrate (real 3GPP CDL-C, a
   CsiNet-class codec, which false-clears 0.0 on every seed; the pre-registered kill

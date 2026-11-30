@@ -67,7 +67,7 @@ Lean house density (~1.5–2.5k words/chapter), ledger-pointing (cites the campa
 |---|---|---|---|
 | **19** | The Certificate That Ages | **[A]** now | the grammar; `FRESHNESS-PROGRAM.md`; the read-operator's temporal face |
 | **20** | The False-Clear Rate | **[A]** now | vacuity + consumer-relativity; the ZK hot/cold 99× (`analysis/zk`); routing 0.351/0.184/0.083 |
-| **21** | The Refresh Floor | **[A]** now | OT-14 law ≈ 0.177·T_coh, R²=0.915 (`analysis/csi/CSI-refreshfloor`); prediction ≤ one coherence time (Gaussian → Wiener-optimal) |
+| **21** | The Refresh Floor | **[A]** now | the refresh-floor fit ≈ 0.177·T_coh, R²=0.915 (`analysis/csi/CSI-refreshfloor`), refuted at its source and superseded by the sealed XPROTO-CSI-SWEEP2; prediction ≤ one coherence time (Gaussian → Wiener-optimal) |
 | **22** | The Freshness Sweep | **[A]** now | the domain-generality table (below) — parallel to Ch. 13's allocation sweep |
 | **23** | The Governor | **[A]** now | `governor.sealed/detector/ran/quantum`, `freshread`; O-RAN rApp; standards (`standards/ieee-sa-ic-...`) |
 
@@ -85,7 +85,10 @@ Lean house density (~1.5–2.5k words/chapter), ledger-pointing (cites the campa
 | Markets | QUOTE | efficient-price sim | 0.37 → 0.003 | `[exploratory]` (gated: tick data) |
 | Sensing | (sensor) | real UCI field data | drift real, linear recal only ~1.6× | **[refuted]** (kept negative) |
 
-The OT-14 refresh-floor law is **[demonstrated]** (measured, R²=0.915). The
+The refresh-floor fit (0.177·T_coh, R²=0.915) is refuted at its source
+(`CSI-refreshfloor.json`: floors measured at a relaxed 0.15 threshold against a 0.10
+budget; superseded by the sealed XPROTO-CSI-SWEEP2) and is not cited; it was never ledger
+row OT-14. The
 umbrella thesis ("the witnessed certificate recurs across observation") cites only
 the **[replicated]/[demonstrated]** rows; the rest establish breadth as `[predicted]`
 /`[exploratory]`, and the sensor row is carried as an honest negative (Ch. 16 style).

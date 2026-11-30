@@ -117,7 +117,7 @@ The remaining chapters make the triple operational and then earn it across domai
 
 - **Ch. 20** develops FC as a first-class KPI and the stark consumer-relativity of
   staleness — the vacuity of the aggregate certificate.
-- **Ch. 21** takes up the refresh floor. On a real 5G physical layer an unsealed
+- **Ch. 21** takes up the refresh floor. On a 5G NR link-level simulation (Sionna LDPC with TR 38.901 fading) an unsealed
   exploration fitted the usable report period as linear in coherence time (slope
   $\approx 0.177$, $R^2 \approx 0.92$). Its source now records that fit as refuted:
   the floors were measured at a relaxed 0.15 threshold against a 0.10 budget, and the
