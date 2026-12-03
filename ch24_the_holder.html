@@ -47,7 +47,10 @@
 <h1 id="chapter-24-the-holder-rate-leakage-and-distortion">Chapter 24 — The Holder: Rate, Leakage, and Distortion</h1>
 <p>Chapter 7 priced one consumer and summarized four papers written for the <em>IEEE
 Transactions on Information Theory</em>, the rate-leakage-distortion (RLD) series, in
-which a second party holds the description and learns from it without decoding it.</p>
+which a second party holds the description and learns from it without decoding it.
+This chapter states the series&rsquo; definitions and theorems as numbered equations, gives
+the argument behind each main result, works four examples by hand, and reports what
+the papers&rsquo; numerical checks recorded, the failed ones included.</p>
 <p><strong>Class of everything below.</strong> Every result in this chapter is <code>[exploratory]</code>
 (ledger rows RLD-I to RLD-IV.4). The ledger gives the reason: each row has a written
 proof and fresh-context model audits (verification incidents VI-16 to VI-21, later
@@ -67,28 +70,35 @@ and under review. Paper II (<code>paper/tit-stationary</code>) was submitted on 
 manuscript IT-26-1961 (its <code>README.md</code>). Papers III (<code>paper/tit-beyond-stationary</code>)
 and IV (<code>paper/tit-unstable-ergodic</code>) are drafts, not submitted (their <code>README.md</code>
 files).</p>
+<p><strong>The worked examples.</strong> The four worked examples are arithmetic on the formulas,
+illustrations of the definitions. They are not measurements and carry no ledger row.</p>
 <h2 id="the-setting-three-parties-and-two-costs">The setting: three parties and two costs</h2>
 <p>An encoder observes independent copies of a Gaussian vector $X\in\mathbb{R}^p$ with
 covariance $\Sigma\succ0$. A decoder receives a message $M$ and reproduces a linear
 part $Y=FX$ under a weighted quadratic distortion,</p>
 <p>$$
 \mathbb{E}\big[(Y-\hat Y)^{\mathsf T}W(Y-\hat Y)\big]\le D,\qquad
-Q:=F^{\mathsf T}WF\succeq0,\qquad D_{\max}:=\operatorname{tr}(Q\Sigma).
+Q:=F^{\mathsf T}WF\succeq0,\qquad D_{\max}:=\operatorname{tr}(Q\Sigma). \tag{24.1}
 $$</p>
-<p>The matrix $Q$ is the series&rsquo; fixed weight. The third party, the <strong>holder</strong>, has the
-message and its own observation</p>
+<p>Here $F$ has full row rank and selects what the decoder wants, $W\succ0$ weighs the
+errors, and $D_{\max}$ is the distortion of reproducing zero. The matrix $Q$ is the
+series&rsquo; fixed weight. The third party, the <strong>holder</strong>, has the message and
+its own observation</p>
 <p>$$
 S=HX+U,\qquad U\sim\mathcal N(0,\Sigma_U),\ \Sigma_U\succ0,\qquad
-J:=H^{\mathsf T}\Sigma_U^{-1}H,\qquad \Sigma_{X\mid S}=(\Sigma^{-1}+J)^{-1},
+J:=H^{\mathsf T}\Sigma_U^{-1}H,\qquad \Sigma_{X\mid S}=(\Sigma^{-1}+J)^{-1}, \tag{24.2}
 $$</p>
-<p>and reconstructs nothing. The decoder has no side information, so this is not the
-arrangement of Wyner and Ziv. A code of blocklength $n$ has rate
-$R_n=\tfrac1n\log\lvert\mathcal M_n\rvert$ and leakage</p>
+<p>and reconstructs nothing. The matrix $J$ is the information that $S$ carries about
+$X$, and $\Sigma_{X\mid S}$ is the covariance of $X$ that remains once $S$ is known.
+The decoder has no side information, so this is not the arrangement of Wyner and Ziv.
+A code of blocklength $n$ has rate $R_n=\tfrac1n\log\lvert\mathcal M_n\rvert$, where
+$\mathcal M_n$ is the set of messages, and leakage</p>
 <p>$$
-L_n=\tfrac1nH(M\mid S^n)=\tfrac1nI(X^n;M\mid S^n),
+L_n=\tfrac1nH(M\mid S^n)=\tfrac1nI(X^n;M\mid S^n), \tag{24.3}
 $$</p>
 <p>whose single-letter form is the conditional information $I(X;\hat X\mid S)$ of a
-description $\hat X$ formed without $S$.</p>
+description $\hat X$ formed without $S$. Logarithms are to base two, so both costs
+are in bits per source symbol.</p>
 <p><strong>The leakage coordinate is not new.</strong> Conditional leakage is the quantity of secure
 source coding. Paper I attributes the single-letter region of rate, distortion and
 equivocation to Villard and Piantanida (2013, their Theorem 3), and the minimum
@@ -99,80 +109,268 @@ a matrix program. The leakage endpoint is Steinberg&rsquo;s common-reconstructio
 functional. Paper I states as its contribution the <em>structure</em> of the region under a
 trace-type distortion on part of the source.</p>
 <p>Gaussian descriptions exhaust the region and are indexed by their error covariance
-$\Delta$, with $0\prec\Delta\preceq\Sigma$ and $\operatorname{tr}(Q\Delta)\le D$:</p>
+$\Delta$, the covariance of the error of the best estimate of $X$ from the
+description, with $0\prec\Delta\preceq\Sigma$ and $\operatorname{tr}(Q\Delta)\le D$:</p>
 <p>$$
 r(\Delta)=\tfrac12\log\frac{\det\Sigma}{\det\Delta},\qquad
-\ell(\Delta)=\tfrac12\log\frac{\det\Sigma_{X\mid S}}{\det(\Delta^{-1}+J)^{-1}} .
+\ell(\Delta)=\tfrac12\log\frac{\det\Sigma_{X\mid S}}{\det(\Delta^{-1}+J)^{-1}} . \tag{24.4}
 $$</p>
-<p>Paper I&rsquo;s coding theorem (its Theorem 3) states that for $0&lt;D&lt;D_{\max}$ the
-operational region is the union of the quadrants above $(r(\Delta),\ell(\Delta))$
-<code>[exploratory]</code> (ledger row RLD-I; no registration). The audit VI-27 (fresh-context
+<p>The matrix $(\Delta^{-1}+J)^{-1}$ is the error covariance of the holder, who has the
+description and $S$ together. Paper I&rsquo;s coding theorem (its Theorem 3) states that for
+$0\lt D\lt D_{\max}$ the closure $\mathcal R(D)$ of the set of achievable pairs is</p>
+<p>$$
+\mathcal R(D)=\bigcup_{\Delta\in\mathcal P(D)}\big\{(R,L):\ R\ge r(\Delta),\ L\ge\ell(\Delta)\big\},\qquad
+\mathcal P(D)=\big\{\Delta:\ 0\prec\Delta\preceq\Sigma,\ \operatorname{tr}(Q\Delta)\le D\big\}, \tag{24.5}
+$$</p>
+<p>the union of the quadrants above $(r(\Delta),\ell(\Delta))$ <code>[exploratory]</code> (ledger
+row RLD-I; no registration).</p>
+<p><strong>The argument.</strong> The proof has three parts. The first is a Gaussian exhaustion lemma
+(Paper I&rsquo;s Lemma 1). Take any description $\hat Y$ with finite second moments, let
+$\Delta$ and $\Delta_{\mathrm h}$ be the error covariances of the best affine
+estimates of $X$ from $\hat Y$ and from $(\hat Y,S)$, and suppose the residual of
+$\hat Y$ after regression on $X$ is uncorrelated with $S$ and has a nonsingular
+covariance. Then</p>
+<p>$$
+I(X;\hat Y)\ \ge\ \tfrac12\log\frac{\det\Sigma}{\det\Delta},\qquad
+I(X;\hat Y\mid S)\ \ge\ \tfrac12\log\frac{\det\Sigma_{X\mid S}}{\det\Delta_{\mathrm h}}, \tag{24.6}
+$$</p>
+<p>and the jointly Gaussian description with the same second moments meets both with
+equality. The second part (its Proposition 2) uses (24.6) to replace every admissible
+description by a Gaussian one that costs no more and whose error covariance $\Delta$
+lies in $\mathcal P(D)$, and shows conversely that the description $GX+N$ with
+$G^{\mathsf T}G=\Delta^{-1}-\Sigma^{-1}$ and unit Gaussian noise $N$ attains any
+$\Delta\in\mathcal P(D)$. The third part is operational: the discrete core is the
+region of Villard and Piantanida without decoder side information, and the Gaussian
+extension quantizes and passes to the limit.</p>
+<p>The audit VI-27 (fresh-context
 agent, 2026-11-20) found no false step and one gap: the achievability rested on a
 paraphrase of the Villard-Piantanida theorem, which was checked against the source
-the same day and matched. The audit records that no harness netted this theorem.</p>
+the same day and matched. The audit records that no harness netted this theorem.
+VI-29 records that a harness for Lemma 1 and for the identity of Proposition 2 was
+written afterwards and added to the re-run tier of continuous integration (CI).</p>
 <p>Under a <em>matrix</em> distortion on the whole source one description minimizes both costs,
-as the bounds of Ekrem and Ulukus imply. A trace constraint leaves the encoder a
+as the bounds of Ekrem and Ulukus imply. Paper I states this in its notation as
+Proposition 4: if the decoder must reproduce all of $X$ with error matrix at most
+$\Lambda$ in the Loewner order, with $0\prec\Lambda\preceq\Sigma$, then</p>
+<p>$$
+\mathcal R_{\Lambda}=\big\{(R,L):\ R\ge r(\Lambda),\ L\ge\ell(\Lambda)\big\}, \tag{24.7}
+$$</p>
+<p>a single quadrant, because both $r$ and $\ell$ decrease when $\Delta$ increases in
+the Loewner order and the feasible set $\{0\prec\Delta\preceq\Lambda\}$ has a largest
+element. A trace constraint has no largest feasible element. It leaves the encoder a
 choice among error covariances, and that choice is the trade-off.</p>
 <p><img alt="Figure 24.1" src="figures/ch24_fig1.svg" /></p>
 <p><em>Figure 24.1. The three parties of the rate-leakage-distortion series. The encoder sees the source and writes a message. The decoder has the message only and must reproduce a linear part of the source within distortion D. The holder has the message and its own noisy observation S of the source, and reconstructs nothing. The rate counts the message. The leakage counts what the message tells the holder beyond S.</em></p>
 <h2 id="paper-i-reverse-water-filling-on-a-tilted-weight">Paper I: reverse water-filling on a tilted weight</h2>
-<p>Both costs are strictly convex in $\Delta$, so each frontier point is the unique
-minimizer of $\alpha r+(1-\alpha)\ell$ for a weight $\alpha\in[0,1]$. Whiten by the
+<p>Both costs are strictly convex in $\Delta$ (Paper I&rsquo;s Theorem 5), so each frontier
+point is the unique minimizer of</p>
+<p>$$
+\min\big\{\alpha\,r(\Delta)+(1-\alpha)\,\ell(\Delta):\ \Delta\in\mathcal P(D)\big\} \tag{24.8}
+$$</p>
+<p>for a weight $\alpha\in[0,1]$: only the rate counts at $\alpha=1$, only the leakage at
+$\alpha=0$. The rate is convex as $-\log\det$ is. For the leakage, the holder&rsquo;s error
+covariance $(\Delta^{-1}+J)^{-1}$ is the error of the best linear estimate of a
+vector with covariance $\Delta$ from a noisy linear image of it. For a fixed
+estimator gain that error is affine in $\Delta$, and the best gain gives the smallest
+error, so the holder&rsquo;s error covariance is a pointwise minimum of affine maps and is
+matrix-concave. Composing with $-\log\det$, which is convex and decreasing in the
+Loewner order, gives convexity. The same theorem concludes that the minimizer of
+(24.8) is unique, that the distortion constraint is active at it, and that the
+minimizers over $\alpha$ trace the frontier of $\mathcal R(D)$.</p>
+<p>The characterization rests on the identity</p>
+<p>$$
+\ell=r-I(\hat Y;S), \tag{24.9}
+$$</p>
+<p>which holds because the description is formed without $S$. Whiten by the
 source,</p>
 <p>$$
 E=\Sigma^{-1/2}\Delta\Sigma^{-1/2},\qquad
-\tilde Q=\Sigma^{1/2}Q\Sigma^{1/2},\qquad \tilde H=H\Sigma^{1/2},
+\tilde Q=\Sigma^{1/2}Q\Sigma^{1/2},\qquad \tilde H=H\Sigma^{1/2},\qquad
+\Phi(A)=\sum_i\min\{1,1/\lambda_i\}\,e_ie_i^{\mathsf T}, \tag{24.10}
 $$</p>
-<p>and for a symmetric $A\succeq0$ with eigenpairs $(\lambda_i,e_i)$ let
-$\Phi(A)=\sum_i\min\{1,1/\lambda_i\}\,e_ie_i^{\mathsf T}$, reverse water-filling at
-level one. (The paper writes $T$ for the source and $X$ for the whitened error
-covariance.)</p>
-<p><strong>Theorem (paper I, Theorem 7).</strong> For $\alpha\in[0,1]$ and $0&lt;D&lt;D_{\max}$, the
+<p>where $(\lambda_i,e_i)$ are the eigenpairs of a symmetric $A\succeq0$. The map $\Phi$
+is reverse water-filling at level one: an eigenvalue of $A$ above one is inverted, and
+an eigenvalue at or below one is replaced by one. In the whitened coordinate
+$E\preceq I$, the distortion is $\operatorname{tr}(\tilde QE)$, and $E=I$ means that
+nothing is described. (The paper writes $T$ for the source and $X$ for the whitened
+error covariance.)</p>
+<p><strong>Theorem (paper I, Theorem 7).</strong> For $\alpha\in[0,1]$ and $0\lt D\lt D_{\max}$, the
 frontier point of weight $\alpha$ is the unique $E$ with
 $\operatorname{tr}(\tilde QE)=D$ and</p>
 <p>$$
 E=\Phi\big(\tilde A(E)\big),\qquad
-\tilde A(E)=2\nu\,\tilde Q+(1-\alpha)\,\tilde H^{\mathsf T}\big(\tilde HE\tilde H^{\mathsf T}+\Sigma_U\big)^{-1}\tilde H,
+\tilde A(E)=2\nu\,\tilde Q+(1-\alpha)\,\tilde H^{\mathsf T}\big(\tilde HE\tilde H^{\mathsf T}+\Sigma_U\big)^{-1}\tilde H, \tag{24.11}
 $$</p>
-<p>for some $\nu&gt;0$ <code>[exploratory]</code> (ledger row RLD-I; no registration). The second term
+<p>for some $\nu\gt 0$ <code>[exploratory]</code> (ledger row RLD-I; no registration). The second term
 is the tilt: the information the holder&rsquo;s observation adds to the description. It is
 evaluated at the solution, so the statement is a fixed point and not a closed form.
 At $\alpha=1$ the tilt vanishes and the theorem is classical reverse water-filling on
 $\tilde Q$.</p>
+<p><strong>The argument.</strong> In the whitened coordinate the objective of (24.8) is, up to a
+constant, $-\tfrac12\ln\det E+\tfrac{1-\alpha}2\ln\det(\tilde HE\tilde H^{\mathsf T}+\Sigma_U)$,
+by (24.9). The program is convex with a strictly feasible point, so $E$ is the
+minimizer exactly when there are multipliers $\nu\ge0$ for the distortion and
+$\Theta\succeq0$ for the cap $E\preceq I$ with</p>
+<p>$$
+E^{-1}=\tilde A(E)+2\Theta,\qquad \Theta\,(I-E)=0,\qquad \nu\,\big(\operatorname{tr}(\tilde QE)-D\big)=0. \tag{24.12}
+$$</p>
+<p>Let $\mathcal N$ be the null space of $I-E$, the directions that are not described.
+The range of $\Theta$ lies in $\mathcal N$, so (24.12) makes $\mathcal N$ and its
+orthogonal complement invariant under $\tilde A$. On $\mathcal N$ the first relation
+reads $\tilde A=I-2\Theta\preceq I$ with $E=I$. On the complement $\Theta=0$, so
+$E^{-1}=\tilde A$, and $E\preceq I$ forces $\tilde A\succeq I$. Together these say
+$E=\Phi(\tilde A)$. The converse constructs $\Theta$ from the eigenvalues of
+$\tilde A$ below one. Finally $\nu=0$ is impossible: without the distortion
+constraint the minimizer is $E=I$, whose distortion is $D_{\max}\gt D$.</p>
+<p>Paper I&rsquo;s Corollary 8 reads (24.11) as ordinary rate–distortion theory for an
+augmented weight: the frontier point of weight
+$\alpha\lt 1$ is the rate–distortion optimal error covariance, at its own distortion,
+for</p>
+<p>$$
+Q'=Q+\varkappa\,H^{\mathsf T}\big(H\Delta H^{\mathsf T}+\Sigma_U\big)^{-1}H,\qquad \varkappa=\frac{1-\alpha}{2\nu}, \tag{24.13}
+$$</p>
+<p>that is, for a decoder that must also reproduce the holder&rsquo;s noiseless view $HX$. The
+least-leaking description at a given rate is the one a rate–distortion encoder would
+produce if it also had to describe what the holder sees. The weight $Q'$ depends on
+the solution, so the paper calls this an equivalence of single-letter solutions and
+not a construction.</p>
+<p>When $\tilde Q$ and $\tilde J=\Sigma^{1/2}J\Sigma^{1/2}$ commute, the fixed point is
+explicit (Paper I&rsquo;s Theorem 13). In a common eigenbasis with eigenvalues $q_i$ and
+$j_i$, the frontier point is diagonal with entries $x_i=\min\{1,\xi_i\}$, where
+$\xi_i$ is the positive root of</p>
+<p>$$
+\theta q_ij_i\,x^2+(\theta q_i-\alpha j_i)\,x-1=0,\qquad
+R=\sum_i\tfrac12\log\frac1{x_i},\qquad L=\sum_i\tfrac12\log\frac{1+j_ix_i}{x_i(1+j_i)}, \tag{24.14}
+$$</p>
+<p>$x_i=1$ where $q_i=0$, and $\theta\gt 0$ is the one level with $\sum_iq_ix_i=D$. The
+level $\theta$ is $2\nu$ of (24.11).</p>
 <p>VI-27 found no false step here and records the theorem as netted by independent
 programs, and the check scripts as exiting with status zero on failure. The Lean
 build record <code>lean-tilted-complete-2026-10-07.txt</code> states a <code>sorry</code> count of zero
 and that the listed theorems, among them <code>tilted_waterfilling_complete</code>, depend only
 on the three standard axioms. It does not say what those theorems assert, and I
 report no more than that.</p>
-<p><strong>The direction turns with the budget.</strong> Write $\delta=D_{\max}-D$ for the reduction
+<h2 id="a-worked-example-two-coordinates-one-seen-by-the-holder">A worked example: two coordinates, one seen by the holder</h2>
+<p>Take $p=2$, $\Sigma=I$, $F=I$ and $W=I$, so $Q=I$ and $D_{\max}=2$. The holder
+observes the second coordinate, $H=(0\ \ 1)$, in noise of variance $\Sigma_U=1/3$, so
+$J=\operatorname{diag}(0,3)$ and $\Sigma_{X\mid S}=\operatorname{diag}(1,\tfrac14)$.
+The budget is $D=1$. Everything commutes, so the error covariance is
+$\Delta=\operatorname{diag}(x_1,x_2)$ with $x_1+x_2=1$, and by (24.4)</p>
+<p>$$
+r=\tfrac12\log\frac1{x_1x_2},\qquad
+\ell=\tfrac12\log\frac1{x_1}+\tfrac12\log\frac{1+3x_2}{4x_2}. \tag{24.15}
+$$</p>
+<p><em>Rate only, $\alpha=1$.</em> The tilt in (24.11) vanishes, $\tilde A=2\nu I$, and
+$E=\Phi(\tilde A)=I/(2\nu)$. The budget $x_1+x_2=1$ gives $2\nu=2$ and
+$x_1=x_2=\tfrac12$. Then $r=\tfrac12\log4=1$ bit and
+$\ell=\tfrac12\log2+\tfrac12\log\tfrac{2.5}{2}=0.5+0.161=0.661$ bits.</p>
+<p><em>Leakage only, $\alpha=0$.</em> The tilt is
+$\tilde H^{\mathsf T}(\tilde HE\tilde H^{\mathsf T}+\Sigma_U)^{-1}\tilde H=\operatorname{diag}\big(0,\,1/(x_2+\tfrac13)\big)$,
+so (24.11) reads $1/x_1=2\nu$ and $1/x_2=2\nu+1/(x_2+\tfrac13)$. The second equation
+rearranges to $x_2(1+3x_2)=1/(2\nu)=x_1$, which is (24.14) at $\alpha=0$. With
+$x_1=1-x_2$ this is $3x_2^2+2x_2-1=0$, whose positive root is $x_2=\tfrac13$. So
+$x_1=\tfrac23$, $2\nu=1.5$, the tilt is $1/(\tfrac13+\tfrac13)=1.5$, and the fixed
+point checks: $\tilde A=\operatorname{diag}(1.5,\,3)$ and
+$\Phi(\tilde A)=\operatorname{diag}(\tfrac23,\tfrac13)$. Then
+$r=\tfrac12\log\tfrac92=1.085$ bits and
+$\ell=\tfrac12\log\tfrac32+\tfrac12\log\tfrac{2}{4/3}=\log\tfrac32=0.585$ bits.</p>
+<p><em>Equal weight, $\alpha=\tfrac12$.</em> Solving (24.14) numerically gives $2\nu=1.7215$,
+$x_1=0.5809$, $x_2=0.4191$ and tilt $0.5/(0.4191+0.3333)=0.6645$, with $r=1.019$ and
+$\ell=0.606$ bits.</p>
+<p>The holder already knows three quarters of the variance of the second coordinate, so
+describing that coordinate tells the holder little that is new. The least-leaking
+description spends accuracy there and gives it up on the coordinate the holder cannot
+see. Against the rate-optimal description this lowers the leakage by
+$0.661-0.585=0.076$ bits and raises the rate by $0.085$ bits. Under the matrix
+constraint of (24.7) with $\Lambda=\tfrac12I$ there would be one point, $(1,\,0.661)$.</p>
+<p><img alt="Figure 24.2" src="figures/ch24_fig2.svg" /></p>
+<p><em>Figure 24.2. The worked example: identity covariance and weight in two dimensions, a holder that observes the second coordinate in noise of variance one third, and a budget of 1. An illustration of (24.11), not a measurement. Left: the two eigenvalues of the tilted weight at three weights. The holder&rsquo;s tilt is added on the coordinate the holder observes, and the number above each bar is the error variance left in that coordinate, the reciprocal of the bar. Right: the frontier the same formula traces, from (1.000, 0.661) at rate only to (1.085, 0.585) at leakage only.</em></p>
+<h2 id="the-direction-turns-with-the-budget">The direction turns with the budget</h2>
+<p>In the example above the optimal description reads the same two coordinates at every
+weight and budget, because the two parties&rsquo; matrices commute. In general it does not.
+Write $\delta=D_{\max}-D$ for the reduction
 in distortion the description must buy, and $A(\delta)=\Sigma Q\Sigma-\delta\Sigma$. A
 one-dimensional description $b^{\mathsf T}X+N$, with $N$ independent Gaussian noise,
 has least leakage</p>
 <p>$$
-L_{\mathrm{1d}}(D)=\tfrac12\log\Big(1+\frac{\delta}{\mu_{\max}(\delta)}\Big),
+L_{\mathrm{1d}}(D)=\tfrac12\log\Big(1+\frac{\delta}{\mu_{\max}(\delta)}\Big), \tag{24.16}
 $$</p>
 <p>with $\mu_{\max}(\delta)$ the largest root of
 $\det\big(A(\delta)-\mu\Sigma_{X\mid S}\big)=0$, attained at a generalized
-eigenvector $b(\delta)$ (Paper I&rsquo;s Thm 16(a)). Paper I&rsquo;s Thm 20 states: if $\mu_{\max}(\delta)$
+eigenvector $b(\delta)$ (Paper I&rsquo;s Thm 16(a)). The argument is a Rayleigh quotient.
+The leakage $\tfrac12\log(1+b^{\mathsf T}\Sigma_{X\mid S}b/\sigma^2)$ falls as the
+noise variance $\sigma^2$ grows, so the noise is taken as large as the distortion
+allows, and the leakage becomes
+$\tfrac12\log\big(1+\delta\,b^{\mathsf T}\Sigma_{X\mid S}b/b^{\mathsf T}A(\delta)b\big)$.
+Minimizing over $b$ maximizes $b^{\mathsf T}A(\delta)b/b^{\mathsf T}\Sigma_{X\mid S}b$,
+whose maximum is $\mu_{\max}(\delta)$. Part (c) of the theorem states that when the
+reproduced variable is scalar the one-dimensional description is leakage-optimal at
+every budget.</p>
+<p>Paper I&rsquo;s Thm 20 states: if $\mu_{\max}(\delta)$
 is simple and positive on an open interval, then $b(\delta)$ spans one line
 throughout if and only if some $b_0=b(\delta_0)$ satisfies</p>
 <p>$$
-Q\Sigma b_0=\lambda b_0\quad\text{and}\quad J\Sigma b_0=\varsigma b_0,\qquad \lambda&gt;0,\ \varsigma\ge0,
+Q\Sigma b_0=\lambda b_0\quad\text{and}\quad J\Sigma b_0=\varsigma b_0,\qquad \lambda\gt 0,\ \varsigma\ge0, \tag{24.17}
 $$</p>
 <p>that is, $b_0$ is a common generalized eigenvector of the two parties&rsquo; pencils;
 otherwise $b(\delta)$ is constant on no open subinterval <code>[exploratory]</code> (ledger row
 RLD-I). With no holder ($J=0$) the direction is fixed at every budget, as in
 classical reverse water-filling.</p>
+<p><strong>The argument.</strong> The matrix $A(\delta)$ depends on $\delta$ through the term
+$-\delta\Sigma$ only. Suppose $b$ stays fixed on an open interval. Differentiating
+the eigenvector equation $A(\delta)b=\mu_{\max}(\delta)\Sigma_{X\mid S}b$ in $\delta$
+gives $\Sigma b=c\,\Sigma_{X\mid S}b$ for a scalar $c\ge1$. Substituting back gives
+$Q\Sigma b=\lambda b$, and multiplying $\Sigma b=c\,\Sigma_{X\mid S}b$ by
+$\Sigma_{X\mid S}^{-1}=\Sigma^{-1}+J$ gives $J\Sigma b=(c-1)b$. For the converse, a
+vector that satisfies (24.17) is a generalized eigenvector of the pencil at every
+$\delta$, with eigenvalue $(\lambda-\delta)(1+\varsigma)$, and simplicity of
+$\mu_{\max}$ together with connectedness of the interval keeps it the top one.</p>
+<p><strong>A second worked example: a scalar variable and a correlated context.</strong> Let
+$X=(Y,V)$ with unit variances and correlation $\rho$, let the decoder reproduce $Y$
+under squared error, and let the holder observe $S=V+U$ with noise variance $\tau^2$.
+Write $s=1+\tau^2$. Paper I&rsquo;s Corollary 17 gives the least leakage in closed form for
+$0\lt D\lt 1$:</p>
+<p>$$
+L(D)=\tfrac12\log g^\star,\qquad
+g^\star=\frac{(D+s-\rho^2)+\sqrt{(D+s-\rho^2)^2-4Ds(1-\rho^2)}}{2Ds}, \tag{24.18}
+$$</p>
+<p>attained by a description $aY+bV+N$ whose coefficients satisfy</p>
+<p>$$
+\frac ba=\frac{\rho}{g^\star s-1}. \tag{24.19}
+$$</p>
+<p>Take $\rho=0.6$, $\tau^2=0.25$ and $D=0.5$. Then $s=1.25$, $\rho^2=0.36$ and
+$D+s-\rho^2=1.39$. The discriminant is
+$1.39^2-4(0.5)(1.25)(0.64)=1.9321-1.6=0.3321$, its square root is $0.5763$, and
+$g^\star=(1.39+0.5763)/1.25=1.5730$. So $L=\tfrac12\log1.5730=0.3268$ bits. By
+(24.19), $b/a=0.6/(1.5730\times1.25-1)=0.6/0.9663=0.6209$, an angle of
+$\arctan0.6209=31.8$ degrees from the $Y$ axis in the plane of $Y$ and $V$.</p>
+<p>Compare the description that minimizes the rate, which reads $Y$ alone: $Y+N$ with
+noise variance $D/(1-D)=1$ and rate $\tfrac12\log(1/D)=0.5$ bits. The holder&rsquo;s
+remaining variance of $Y$ is $1-\rho^2/s=0.712$, so it leaks
+$\tfrac12\log(1.712)=0.3878$ bits, $0.061$ more than the least. The least-leaking
+description has rate $0.6013$ bits, $0.101$ more than the least.</p>
+<p>Now move the budget. As $D\to0$, $g^\star\to\infty$ and $b/a\to0$: the description
+must reveal $Y$ and reads $Y$. As $D\to1$, $g^\star\to1$ and
+$b/a\to\rho/\tau^2=2.4$, an angle of $67.4$ degrees. Between the two the direction
+turns continuously. Condition (24.17) says when it would not. Here
+$Q\Sigma b_0=\lambda b_0$ with $\lambda\gt 0$ forces $b_0$ to be a multiple of
+$(1,0)$, and then $J\Sigma b_0=(0,\rho/\tau^2)$, a multiple of $b_0$ only when
+$\rho=0$. With $\rho=0$ the context carries nothing about $Y$, (24.19) gives $b=0$,
+and the direction stays at $Y$ for every budget.</p>
 <p>This statement was narrowed. The ledger row first read as a claim about frontier
 descriptions in general; VI-27 recorded that as an overclaim, and the row was
 narrowed on 2026-11-20. Paper I&rsquo;s Thm 20 is about the <em>best one-dimensional</em>
 description, which is leakage-optimal only where the certificate of its Thm 16(b)
 holds. VI-27 records that Thm 20 was netted only weakly, and the harness then written for it
 contained an error of the assistant&rsquo;s (VI-29, round 1), corrected in a second round.
+The error was this: the harness claimed to refute the variant &ldquo;constancy
+requires only the first equation of (24.17)&rdquo;, but for a $b_0$ that lies on the curve
+$b(\delta)$ either equation implies the other, so that variant is the theorem.
 Paper I is under review, so VI-27&rsquo;s items went to the owner unapplied, and the ledger
 leaves the row&rsquo;s class to the owner, from the paper&rsquo;s own verification record, which
 was not reviewed for the row.</p>
+<p><img alt="Figure 24.3" src="figures/ch24_fig3.svg" /></p>
+<p><em>Figure 24.3. The scalar worked example: Y and a context V have unit variances and correlation 0.6, and the holder observes V in noise of variance 0.25. An illustration of (24.18) and (24.19), not a measurement. Left: the least leakage against the budget, and the leakage of the rate-optimal description, which reads Y alone. Right: the angle, in the plane of Y and V, of the direction the least-leaking description reads. It turns from Y toward 67.4 degrees as the budget grows. With correlation zero the direction satisfies (24.17) and stays at Y.</em></p>
 <h2 id="paper-ii-stationary-sources-and-the-spectral-region">Paper II: stationary sources and the spectral region</h2>
 <p>Let the source be a stationary Gaussian process with a continuous spectral density
 $\Sigma(\omega)\succ0$, and let the holder observe $S_t=\sum_kH_kX_{t-k}+U_t$ with
@@ -181,17 +379,76 @@ $\Sigma_U(\omega)\succ0$. With $\tilde Q(\omega)$, $\tilde H(\omega)$ the whiten
 quantities and $\ell_\omega$ the leakage at each frequency, the spectral cost is</p>
 <p>$$
 V(\alpha,D)=\min\Big\{\int_{-\pi}^{\pi}\big[\alpha r+(1-\alpha)\ell_\omega\big]\big(E(\omega)\big)\,\frac{d\omega}{2\pi}:\
-\int_{-\pi}^{\pi}\operatorname{tr}\big(\tilde Q(\omega)E(\omega)\big)\,\frac{d\omega}{2\pi}\le D\Big\},
+\int_{-\pi}^{\pi}\operatorname{tr}\big(\tilde Q(\omega)E(\omega)\big)\,\frac{d\omega}{2\pi}\le D\Big\}, \tag{24.20}
 $$</p>
-<p>attained by the field that solves paper I&rsquo;s fixed point at every frequency under
-<strong>one</strong> level $\nu$, the only thing the frequencies share. The spectral region is the
-set of $(R,L)$ with $\alpha R+(1-\alpha)L\ge V(\alpha,D)$ for every $\alpha$.</p>
+<p>attained by the field that solves paper I&rsquo;s fixed point at every frequency,</p>
+<p>$$
+E(\omega)=\Phi\Big(2\nu\,\tilde Q(\omega)+(1-\alpha)\,\tilde H(\omega)^{\ast}\big(\tilde H(\omega)E(\omega)\tilde H(\omega)^{\ast}+\Sigma_U(\omega)\big)^{-1}\tilde H(\omega)\Big), \tag{24.21}
+$$</p>
+<p>under <strong>one</strong> level $\nu$, the only thing the frequencies share (Paper II&rsquo;s Theorem
+4; the star is the conjugate transpose). The spectral region is</p>
+<p>$$
+\mathcal R(D)=\big\{(R,L):\ \alpha R+(1-\alpha)L\ge V(\alpha,D)\ \text{ for every }\alpha\in[0,1]\big\}. \tag{24.22}
+$$</p>
 <p>The claim is that the spectral region is the operational region, with deterministic
 encoders <code>[exploratory]</code> (ledger row RLD-II; no registration). Holders covered (Paper
 II&rsquo;s theorems, per its <code>README.md</code>): a memoryless map in white noise (Thm 16); a filter of finite length in colored noise (Thm 20); every filter with real taps
 and a continuous frequency response, of finite or infinite memory (Thm 22); and
 a holder with its whole observation process (Thm 23). Excluded: band-limited
 sources and a holder that sees a component without noise.</p>
+<p><strong>Why the frequencies separate.</strong> Paper II first treats a source of period $n$ (its
+Theorem 3). The covariance of one period is block-circulant, so the cyclic shift is a
+symmetry of both costs, of the distortion and of the cap. The minimizer of (24.8) is
+unique, so it is fixed by the shift, hence block-circulant, hence block-diagonal in
+the Fourier basis. Applying (24.11) to it gives (24.21) at the $n$ Fourier
+frequencies with one level, and (24.20) is the limit $n\to\infty$.</p>
+<p>For a scalar source with spectrum $S(\omega)$ and $Q=1$, write
+$j(\omega)=\lvert H(\omega)\rvert^2S(\omega)/S_U(\omega)$ for the holder&rsquo;s information
+at each frequency and $x(\omega)$ for the scalar $E(\omega)$. Then (24.21) is
+water-filling under a surface that is no longer flat:</p>
+<p>$$
+S(\omega)\,x(\omega)=\min\big\{S(\omega),\ \lambda(\omega)\big\},\qquad
+\lambda(\omega)=\Big(2\nu+\frac{(1-\alpha)\,j(\omega)}{S(\omega)\big(1+j(\omega)x(\omega)\big)}\Big)^{-1}. \tag{24.23}
+$$</p>
+<p>At $\alpha=1$ the surface is the flat level $1/(2\nu)$ of Kolmogorov&rsquo;s formula. For
+$\alpha\lt 1$ it is lowered where $j$ is large, so the description moves toward the
+frequencies the holder already observes well. Paper II computes one instance (its
+Figure 2): $S(\omega)=0.75/(1.25-\cos\omega)$, a filter of squared gain
+$\sin^2\omega$, white noise of spectrum $0.02$, and $D=0.6\,D_{\max}$. The paper
+reports that the rate-optimal description has rate $0.206$ bits per symbol and leaks
+$0.048$, and the leakage-optimal description leaks $0.019$ at rate $0.311$. Figure
+24.4 recomputes the instance from (24.23) and reproduces the four numbers, which are
+a computed instance of a formula and not a registered measurement. For a scalar process
+with a scalar context, Paper II&rsquo;s Corollary 6 gives a sufficient condition under
+which the rate-optimal and leakage-optimal descriptions describe disjoint bands for
+every budget close enough to $D_{\max}$. On the paper&rsquo;s disjoint-bands instance, a
+different one from the instance above, the bands separate at $0.9501\,D_{\max}$ on a
+grid of 512 frequencies (<code>sweep_bands.json</code>, fields <code>onset_lo</code> and <code>onset_hi</code>).</p>
+<p><strong>From the formula to codes.</strong> Two further steps make the spectral region
+operational. The first compares a window of $N$ symbols with the spectral limit. With $V^{\mathrm w}_N$ the
+cost of the window treated as one Gaussian vector under (24.8), Paper II&rsquo;s Theorem 15
+states, for a memoryless holder map in white noise,</p>
+<p>$$
+0\ \le\ V^{\mathrm w}_N(\alpha,D)-V(\alpha,D)\ \le\ \frac{s_N(\Sigma)+(1-\alpha)\,s_N(F^{\star})}{2N\ln2},\qquad
+s_N(F)=\ln\det T_N(F)-N\int_{-\pi}^{\pi}\ln\det F(\omega)\,\frac{d\omega}{2\pi}, \tag{24.24}
+$$</p>
+<p>where $T_N(F)$ is the block Toeplitz matrix of the spectrum $F$, and $F^\star$ is
+built from the error spectrum of the spectral frontier point. The quantity $s_N$ is
+nonnegative, $s_N/N\to0$, and it is bounded in $N$ for Lipschitz spectra, which makes
+the gap $O(1/N)$. The lower bound is the converse: every code of blocklength $N$
+obeys the spectral bound. The convergence is from above but not monotone: the paper
+prints a case with no holder and $D=0.95$ in which the window cost is $0.017278$ bits
+at $N=5$ and $0.017288$ at $N=6$.</p>
+<p>The second step is achievability (Paper II&rsquo;s Theorem 16), in four moves. A source
+with finite memory is coded in independent blocks separated by guard intervals as
+long as the memory, by (24.5). A source with a continuous spectrum is a finite-memory
+source plus an independent source of small power. The encoder, which sees only the
+sum, draws the finite-memory part from its conditional law. The private randomness of
+that draw is removed by running a fixed schedule of seeds on consecutive windows. For
+the filtered holders (Paper II&rsquo;s Theorems 20 and 22) a window&rsquo;s observations depend on the
+source outside the window, and the proof compares systems instead: adding noise gives
+a degraded holder, and edge observations are dropped at a cost that does not grow
+with $N$.</p>
 <p>VI-16 (fresh-context agents, 2026-11-13 to 15) found no error that invalidates a
 theorem and fixed gaps, among them that the closing argument (achievable region
 equals spectral region) did not follow as first written. The executed notebook
@@ -200,18 +457,22 @@ reports 69 PASS and 0 FAIL, on criteria in the scripts, unsealed. The Lean recor
 the paper cites conditional rate-distortion theory with memory to Gray (1973) and
 Leiner and Gray, and the <code>README.md</code> records that the first window bound at
 $\alpha=1$ is the Wyner-Ziv (1971) memory bound applied to blocks, not a new one.</p>
+<p><img alt="Figure 24.4" src="figures/ch24_fig4.svg" /></p>
+<p><em>Figure 24.4. Water-filling on a tilted spectrum, (24.23), recomputed for the instance of Paper II&rsquo;s Figure 2. A computed instance, not a sealed measurement. The solid line is the source spectrum, the dashed line the surface of (24.23), and the shaded area the error spectrum. Left, rate only: the surface is flat and frequencies below about 1.23 are described. Right, leakage only, same budget: the surface is lowered where the holder observes the source well, and the description moves there. The rate rises from 0.206 to 0.311 bits per symbol and the leakage falls from 0.048 to 0.019.</em></p>
 <h2 id="paper-iii-four-branches-and-the-inequality-that-joins-them">Paper III: four branches and the inequality that joins them</h2>
 <p><strong>Slowly varying sources.</strong> For a Gaussian source that is locally stationary with
 local spectrum $\Sigma(u,\omega)$ (the paper&rsquo;s conditions L1 to L3), a fixed weight
-and a fixed memoryless holder in white noise, the region is water-filling over the time-frequency plane: the program above with a
+and a fixed memoryless holder in white noise, the region is water-filling over the time-frequency plane: the program (24.20) with a
 double integral over $u\in[0,1]$ and $\omega$, under one level, with deterministic
 encoders <code>[exploratory]</code> (ledger row RLD-III.1). The achievability has no rate in the
 blocklength. The closest prior result at the rate-only weight is Hammerich (2016),
-of which the <code>README.md</code> says only the abstract was read.</p>
+of which the <code>README.md</code> says only the abstract was read. Paper II&rsquo;s proofs use
+stationarity at every step. Paper III replaces them with a comparison of a long
+Gaussian vector with its blocks (Paper III&rsquo;s Lemmas 10 to 12, per the <code>README.md</code>).</p>
 <p><strong>Cyclostationary sources.</strong> For period $q$, stack one period into a vector; the
 stacked process is stationary, and</p>
 <p>$$
-V_{\mathrm{cs}}(\alpha,D)=\tfrac1q\,\tilde V(\alpha,qD),
+V_{\mathrm{cs}}(\alpha,D)=\tfrac1q\,\tilde V(\alpha,qD), \tag{24.25}
 $$</p>
 <p>with $\tilde V$ paper II&rsquo;s spectral cost of the stacked process <code>[exploratory]</code>
 (ledger row RLD-III.2). The stacking is classical (Gladyshev; Kipnis, Goldsmith and
@@ -221,31 +482,64 @@ cost of the Gaussian source with the same second moments and $\vartheta(X)$,
 $\vartheta(X\mid S)$ the relative entropies of the source, and of its conditional law
 given $S$, from the Gaussian laws with the same covariances,</p>
 <p>$$
-V_{\mathrm G}(\alpha,D)-\alpha\,\vartheta(X)-(1-\alpha)\,\vartheta(X\mid S)\ \le\ V(\alpha,D)\ \le\ V_{\mathrm G}(\alpha,D)
+V_{\mathrm G}(\alpha,D)-\alpha\,\vartheta(X)-(1-\alpha)\,\vartheta(X\mid S)\ \le\ V(\alpha,D)\ \le\ V_{\mathrm G}(\alpha,D) \tag{24.26}
 $$</p>
 <p><code>[exploratory]</code> (ledger row RLD-III.3). The upper bound says the Gaussian region is
 achievable. The lower bound needs additive holder noise independent of the source,
-and is tight as $D\to0$ when the whole source is reproduced ($Q\succ0$).</p>
+and is tight as $D\to0$ when the whole source is reproduced ($Q\succ0$). Both sides
+are maximum-entropy arguments. For the upper bound, the Gaussian test channel $GX+N$
+of (24.5) is applied to the source as it is, and each information is an output
+entropy, at most its Gaussian value, less the entropy of $N$. For the lower bound,
+the conditional entropy of the source given a description is at most the Gaussian
+entropy of its conditional covariance, and concavity of $\log\det$ carries the
+average through.</p>
 <p><strong>The covariance-mixture inequality</strong> (Paper III&rsquo;s Cor. 6). For $K_1,\dots,K_C\succ0$,
-weights $\lambda_c&gt;0$ summing to one, and $\bar K=\sum_c\lambda_cK_c$,</p>
+weights $\lambda_c\gt 0$ summing to one, and $\bar K=\sum_c\lambda_cK_c$,</p>
 <p>$$
-V_{\mathrm G}(\alpha,D;\bar K)\ \ge\ \min\Big\{\sum_c\lambda_c\,V_{\mathrm G}(\alpha,D_c;K_c):\ \sum_c\lambda_cD_c\le D\Big\}
+V_{\mathrm G}(\alpha,D;\bar K)\ \ge\ \min\Big\{\sum_c\lambda_c\,V_{\mathrm G}(\alpha,D_c;K_c):\ \sum_c\lambda_cD_c\le D\Big\} \tag{24.27}
 $$</p>
 <p><code>[exploratory]</code> (ledger row RLD-III.4). A Gaussian source whose covariance is an
 average costs at least as much, at every weight, as a source that switches between
 the covariances. This is what shows that averaging a spectrum over time, or over the
 phase of a cycle, never lowers the cost. The paper&rsquo;s introduction uses it to join
 its branches: in each, the model that forgets structure is conservative.</p>
+<p>The proof passes through a source that is not Gaussian. Let a hidden state take the
+value $c$ with probability $\lambda_c$, and let the source be Gaussian with
+covariance $K_c$ given the state. Its covariance is $\bar K$, so by the upper bound
+of (24.26) the optimal Gaussian test channel for $\bar K$ costs at most
+$V_{\mathrm G}(\alpha,D;\bar K)$ on it. Conditioning on the state lowers both
+informations, and given the state the channel is admissible for the Gaussian source
+$K_c$ at some distortion $D_c$, so it costs at least $V_{\mathrm G}(\alpha,D_c;K_c)$.</p>
+<p><strong>A third worked example.</strong> Take a scalar source, $Q=1$, two variances $K_1=1$ and
+$K_2=4$ with equal weights, and $D=0.5$, at the rate-only weight, where
+$V_{\mathrm G}=\tfrac12\log(K/D)$ for $D\le K$. The averaged source has variance
+$\bar K=2.5$ and costs $\tfrac12\log(2.5/0.5)=\tfrac12\log5=1.161$ bits. The switching
+source is reverse water-filled at a common level $0.5$, below both variances, so each
+state gets $D_c=0.5$ and the cost is
+$\tfrac12\big[\tfrac12\log2+\tfrac12\log8\big]=\tfrac12[0.5+1.5]=1.000$ bit. The
+difference, $0.161=\tfrac12\log(2.5/2)$ bits, is the logarithm of the ratio of the
+arithmetic mean of the variances to their geometric mean.</p>
 <p><strong>Scalar unstable sources.</strong> For a scalar autoregressive source with poles $\rho_i$
 off the unit circle, a scalar holder gain $H$, and
-$\rho_\star=\sum_{\lvert\rho_i\rvert&gt;1}\log\lvert\rho_i\rvert$,</p>
+$\rho_\star=\sum_{\lvert\rho_i\rvert\gt 1}\log\lvert\rho_i\rvert$,</p>
 <p>$$
-\mathcal A(D)=\big(\rho_\star,\ \rho_\star\mathbf 1_{\{H=0\}}\big)+\mathcal R_f(D),
+\mathcal A(D)=\big(\rho_\star,\ \rho_\star\mathbf 1_{\{H=0\}}\big)+\mathcal R_f(D), \tag{24.28}
 $$</p>
 <p>where $\mathcal A(D)$ is the achievable region and $\mathcal R_f(D)$ the spectral
 region of the stationary source with the reflected spectrum $f$ <code>[exploratory]</code>
 (ledger row RLD-III.5). The rate term is classical (Gray; Hashimoto and Arimoto);
-the ledger records the leakage as new. In this scalar model there is no trade-off.</p>
+the ledger records the leakage as new. In this scalar model there is no trade-off.
+Two lemmas carry the proof. The cost of a window separates over the eigenvalues
+$\lambda_k$ of its covariance, with per-eigenvalue cost</p>
+<p>$$
+c_\alpha(\lambda,d)=\tfrac12\log\frac\lambda d+\frac{1-\alpha}2\log\frac{1+Jd}{1+J\lambda},\qquad
+d_k=\min\{\lambda_k,\theta\}, \tag{24.29}
+$$</p>
+<p>and the same allocation $d_k$ is optimal at every weight, which is why the region is
+a single quadrant (Paper III&rsquo;s Lemma 24). And the window covariance of an unstable
+autoregression of order $d$ has at most $d$ exceptional eigenvalues, whose logarithms
+sum to $2N\rho_\star$ in the limit, and a bulk distributed like the values of the
+reflected spectrum (Paper III&rsquo;s Lemma 25).</p>
 <p>For all five rows: VI-17 (fresh-context agents, 2026-11-15 and 16) found no error in
 the mathematics, one false sentence (which stationary processes satisfy the
 definition), one unproved remark that was softened, and gaps that were fixed. The
@@ -255,50 +549,150 @@ changed after that run had been seen. The Lean record (<code>lean-beyond-2026-11
 15 theorems, <code>sorry</code> count 0) formalizes no coding theorem (<code>README.md</code>).</p>
 <h2 id="paper-iv-unstable-poles-the-unit-circle-and-sources-that-never-repeat">Paper IV: unstable poles, the unit circle, and sources that never repeat</h2>
 <p>In paper IV the decoder reproduces the whole source.</p>
-<p><strong>Hidden poles.</strong> For a vector autoregressive source with no pole on the unit circle
-and a holder whose filter has finite memory or is rational and stable,</p>
+<p><strong>Hidden poles.</strong> Take a vector autoregressive source with no pole on the unit circle
+and a holder whose filter has finite memory or is rational and stable. Write the
+source and the holder&rsquo;s filter in state-space form with state matrix $\mathbf A$ and
+observation matrix $\mathbf C$. The poles are the nonzero eigenvalues of
+$\mathbf A$, and the unobservable subspace is
+$\mathcal N=\bigcap_{k\ge0}\ker(\mathbf C\mathbf A^k)$. Then</p>
 <p>$$
-\mathcal A(D)=\big(\rho_\star,\ \rho_{\mathrm{hid}}\big)+\mathcal R_f(D),\qquad
-\rho_{\mathrm{hid}}=\sum_{\lvert\rho\rvert&gt;1,\ \rho\ \text{hidden}}\log\lvert\rho\rvert,
+\rho_\star=\sum_{\lvert\rho\rvert\gt 1}\log\lvert\rho\rvert,\qquad
+\rho_{\mathrm{hid}}=\sum_{\lvert\rho\rvert\gt 1,\ \rho\ \text{hidden}}\log\lvert\rho\rvert, \tag{24.30}
 $$</p>
 <p>where a pole is hidden when its mode is unobservable by the holder in the sense of
-Kalman (the holder&rsquo;s filter cancels it), and $f$ is the spectral density of the
-stationary counterpart <code>[exploratory]</code> (ledger row RLD-IV.1). An unstable pole is paid for once, in rate, when the holder can see it,
+Kalman, that is, when it is an eigenvalue of $\mathbf A$ restricted to
+$\mathcal N$ (the holder&rsquo;s filter cancels it). The theorem is</p>
+<p>$$
+\mathcal A(D)=\big(\rho_\star,\ \rho_{\mathrm{hid}}\big)+\mathcal R_f(D),\qquad
+V^{\mathrm w}_N(\alpha,D)\ \to\ \alpha\rho_\star+(1-\alpha)\rho_{\mathrm{hid}}+V_f(\alpha,D), \tag{24.31}
+$$</p>
+<p>where $f$ is the spectral density of the
+stationary counterpart and $V_f$ its spectral cost <code>[exploratory]</code> (ledger row RLD-IV.1). An unstable pole is paid for once, in rate, when the holder can see it,
 and again in leakage when it cannot. <strong>Priority for the rate part is not claimed</strong>:
-Toms and Berger (1971) was read only as an abstract. Losses on this row: VI-21 found
+Toms and Berger (1971) was read only as an abstract.</p>
+<p>The paper gives the smallest example. Let the source have two coordinates with
+$X_t=\operatorname{diag}(1.5,\,0.5)X_{t-1}+\xi_t$. The only unstable pole is $1.5$,
+so $\rho_\star=\log1.5=0.585$ bits. A holder that observes the first coordinate sees
+the unstable mode, and the region moves by $(0.585,\,0)$. A holder that observes only
+the second does not, and the region moves by $(0.585,\,0.585)$. The proof, per the
+<code>README.md</code>&rsquo;s table of lemmas, writes a window as a stationary bridge plus its final
+state: the final state&rsquo;s covariance grows at rate $\rho_\star$, and its covariance
+given the holder&rsquo;s observations at rate $\rho_{\mathrm{hid}}$.</p>
+<p><strong>The check on a hidden pole.</strong> The first check script computes window costs for a
+second-order source with unstable poles $2$ and $-1.19$ whose pole at $2$ is hidden
+(case C8 of <code>verify_unstable_vector.json</code>). By (24.30),
+$\rho_\star=\log2+\log1.1905=1+0.2515=1.2515$ bits and $\rho_{\mathrm{hid}}=1$ bit,
+the values the record holds. The table gives the stationary cost $V_f$, the predicted
+limit of (24.31), and the amount by which the computed window cost falls short of it.</p>
+<table>
+<thead>
+<tr>
+<th>weight $\alpha$</th>
+<th>$V_f$</th>
+<th>shift</th>
+<th>predicted limit</th>
+<th>$N=40$</th>
+<th>$N=80$</th>
+<th>$N=160$</th>
+<th>$N=320$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.4540</td>
+<td>1.0000</td>
+<td>1.4540</td>
+<td>0.00607</td>
+<td>0.00305</td>
+<td>0.00153</td>
+<td>0.00077</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.5785</td>
+<td>1.1258</td>
+<td>1.7043</td>
+<td>0.01079</td>
+<td>0.00541</td>
+<td>0.00271</td>
+<td>0.00135</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.7005</td>
+<td>1.2515</td>
+<td>1.9521</td>
+<td>0.01565</td>
+<td>0.00784</td>
+<td>0.00392</td>
+<td>0.00196</td>
+</tr>
+</tbody>
+</table>
+<p>All entries are bits per symbol. The shift at $\alpha=0.5$ is
+$0.5\times1.2515+0.5\times1=1.1258$. The shortfall halves each time the window
+doubles. These are computed instances, with criteria in the script, unsealed.</p>
+<p>Losses on this row: VI-21 found
 an <strong>error in a proof step</strong> (a coupling&rsquo;s seed is not independent of the remainder,
 as the proof said; the conclusion stands), and VI-20 found two false framing claims,
 one of them &ldquo;every truncation of a filter that cancels a pole sees the pole&rdquo;, with a counterexample. In
 the first check script one criterion failed (a cost changed by up to 1.9e-6 bits
-against a bar of 1e-6), and its criteria were written after exploratory probes.</p>
+against a bar of 1e-6), and its criteria were written after exploratory probes. The
+failing quantity is the change in the window cost between two settings of a numerical
+cap, $10^3$ and $10^5$, on the same case C8 at $N=40$ and $N=80$; the failing record
+is committed, and the <code>README.md</code> records a follow-up in which the cost changed by at
+most 2e-8 bits between caps of $10^5$ and $10^7$.</p>
 <p><strong>Poles on the unit circle.</strong> For a scalar source with poles anywhere and a scalar
-holder gain, the region at every $D&gt;0$ is the quadrant above</p>
+holder gain, the region at every $D\gt 0$ is the quadrant above</p>
 <p>$$
-\big(\rho_\star+r_f(D),\ \ \rho_\star\mathbf 1_{\{H=0\}}+\ell_f(D)\big),
+\big(\rho_\star+r_f(D),\ \ \rho_\star\mathbf 1_{\{H=0\}}+\ell_f(D)\big), \tag{24.32}
 $$</p>
 <p>with $r_f$, $\ell_f$ the reverse water-filling rate and leakage on $f$; poles on the
 circle cost nothing <code>[exploratory]</code> (ledger row RLD-IV.2; <code>verify_unit_circle.json</code>,
-30 of 30). VI-20 found a gap in the achievability (a constructed case had a 1.05-bit
+30 of 30). With a pole on the circle the eigenvalues of the window covariance
+$\Gamma_N$ are no longer bounded. What replaces boundedness, the paper says, is
+uniform integrability of their logarithms, which follows from
+$\det\Gamma_N=\sigma^{2N}$, with $\sigma^2$ the innovation variance. VI-20 found a gap in the achievability (a constructed case had a 1.05-bit
 overhead), since fixed.</p>
+<p><img alt="Figure 24.5" src="figures/ch24_fig5.svg" /></p>
+<p><em>Figure 24.5. The hidden-pole instance of Paper IV&rsquo;s first check script (case C8 of verify_unstable_vector.json, criteria in the script, unsealed) [exploratory]. Left: the predicted limit of the window cost at three weights, the stationary cost plus the shift of (24.31). Right: the computed window cost falls short of that limit by an amount that halves each time the window length doubles. The script&rsquo;s one failed criterion is on a different quantity, the change of the cost between two caps.</em></p>
+<h2 id="paper-iv-continued-sources-that-never-repeat">Paper IV, continued: sources that never repeat</h2>
 <p><strong>Incommensurate sampling.</strong> For a scalar source with uniformly bounded window
 covariances whose eigenvalue distributions converge to a measure $\mu$, and a scalar
 holder in white noise, the region is the quadrant above $(r_\mu(D),\ell_\mu(D))$,
 with water level $\theta$:</p>
 <p>$$
 r_\mu=\int\tfrac12\log^+\frac\lambda\theta\,d\mu,\qquad
-\ell_\mu=\int_{\lambda&gt;\theta}\tfrac12\log\frac{1/\theta+J}{1/\lambda+J}\,d\mu,\qquad
-Q\int\min\{\lambda,\theta\}\,d\mu=D .
+\ell_\mu=\int_{\lambda\gt \theta}\tfrac12\log\frac{1/\theta+J}{1/\lambda+J}\,d\mu,\qquad
+Q\int\min\{\lambda,\theta\}\,d\mu=D . \tag{24.33}
 $$</p>
+<p>This is (24.29) with the eigenvalues replaced by their limiting distribution.</p>
+<p><strong>A fourth worked example.</strong> Let $\mu$ put mass one half on $\lambda=4$ and one half
+on $\lambda=1$, with $Q=1$, $J=1$ and $D=1.5$. The level solves
+$\tfrac12\min\{4,\theta\}+\tfrac12\min\{1,\theta\}=1.5$, so $\theta=2$: the
+eigenvalues at 4 are described down to 2, and the eigenvalues at 1 are not described.
+Then $r_\mu=\tfrac12\cdot\tfrac12\log\tfrac42=0.25$ bits and
+$\ell_\mu=\tfrac12\cdot\tfrac12\log\tfrac{1/2+1}{1/4+1}=\tfrac14\log1.2=0.066$ bits.
+Here the leakage is about a quarter of the rate.</p>
 <p>For a cyclostationary process with a continuous correlation of finite range, sampled
 at a rate incommensurate with its period, the limit exists and does not depend on
-the sampling phase <code>[exploratory]</code> (ledger row RLD-IV.3). The ledger records this as
+the sampling phase <code>[exploratory]</code> (ledger row RLD-IV.3). Sampling at an
+irrational multiple of the period is a rotation of the circle of phases, which is
+uniquely ergodic, and for such a map averages of continuous functions along an orbit
+converge uniformly in the starting point (Oxtoby&rsquo;s theorem), so the moments of the
+eigenvalue distribution have the same limit for every phase. The ledger records this as
 a proof of the conjecture of Tan, Dabora and Poor (ISIT 2024, Remark 1), restated as
 open in an April 2026 seminar, <strong>with the caveat that their 2026 journal article was
 read only as an abstract</strong>; the <code>README.md</code> says it is not known whether that article
 addresses the conjecture. The finite-range hypothesis had been dropped from the
 abstract, the introduction and the ledger row, and was restored on 2026-11-20
 (VI-26). VI-26 found no false step, and found that the harness&rsquo;s phase-independence
-check had no power: runs at rational rates passed it too.</p>
+check had no power: runs at rational rates passed it too. The ledger records that the
+harness then gained a control with power, the paper&rsquo;s exact rational example. In that
+record (<code>verify_spectral_law.json</code>, entry <code>rational_example_exact</code>) two sampling
+phases at a rational rate differ in rate by 0.3685 bits at window lengths 1000 and
+2000.</p>
 <p><strong>Ergodically driven vector sources.</strong> For a vector source driven by a homeomorphism
 all of whose powers are uniquely ergodic, with continuous finite-range correlations,
 covariances bounded below, and a holder of finite memory, the region is the limit of
@@ -309,6 +703,74 @@ written before it ran passed nine of nine. VI-19 found gaps, since fixed, and an
 appendix claim false (&ldquo;phase spread at most a quarter&rdquo;; the recorded ratio is
 0.2508). The folder holds no
 Lean build record for paper IV.</p>
+<p>The two records of that check are <code>verify_vector_ergodic.json</code> and
+<code>verify_vector_ergodic_followup.json</code>. At the leakage-only weight the frozen-block
+program $V_n$, the cost over independent blocks of length $n$, and the window cost
+$W_N$ averaged over four starting phases are:</p>
+<table>
+<thead>
+<tr>
+<th>block length $n$</th>
+<th>2</th>
+<th>4</th>
+<th>8</th>
+<th>16</th>
+<th>32</th>
+<th>64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_n$, bits</td>
+<td>0.9436</td>
+<td>0.8914</td>
+<td>0.8679</td>
+<td>0.8562</td>
+<td>0.8504</td>
+<td>0.8475</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>window length $N$</th>
+<th>25</th>
+<th>50</th>
+<th>100</th>
+<th>200</th>
+<th>400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$W_N$, phase mean, bits</td>
+<td>0.8520</td>
+<td>0.8483</td>
+<td>0.8464</td>
+<td>0.8455</td>
+<td>0.8450</td>
+</tr>
+<tr>
+<td>spread over phases, bits</td>
+<td>0.0412</td>
+<td>0.0064</td>
+<td>0.0058</td>
+<td>0.0039</td>
+<td>0.0014</td>
+</tr>
+</tbody>
+</table>
+<p>The first run stopped at $n=16$ and $N=200$ and asked for a phase spread of at most
+0.002 bits and a gap between $V_{16}$ and $W_{200}$ of at most 0.005. It measured
+0.0039 and $0.8562-0.8455=0.0107$, and the same two checks failed at the other two
+weights. The follow-up extended both sequences and asked for monotone sequences,
+extrapolated limits that agree (0.8446 bits from each sequence at this weight), and a
+spread at $N=400$ of at most half the spread at $N=100$. The measured ratio is
+recorded as 0.2508. The follow-up&rsquo;s criteria were written before it ran and after the
+first run&rsquo;s numbers had been seen.</p>
+<p><img alt="Figure 24.6" src="figures/ch24_fig6.svg" /></p>
+<p><em>Figure 24.6. The check of the ergodically driven vector theorem at the leakage-only weight, from the two records of verify_vector_ergodic (criteria in the script, unsealed) [exploratory]. Left: the frozen-block program against block length and the phase mean of the window cost against window length, with the extrapolated common value 0.8446 bits. Right: the spread of the window cost over four phases. The first run failed all six of its checks on absolute tolerances, among them the spread of 0.0039 bits at window length 200 against a bar of 0.002. The follow-up passed nine of nine.</em></p>
 <h2 id="what-the-series-takes-as-given">What the series takes as given</h2>
 <p><strong>The weight is an input, and it is not the consumer&rsquo;s read metric.</strong> The consumer&rsquo;s
 geometry is the local read metric $P_C(x)$ of Chapter 5; the series&rsquo; $Q$ is a fixed

@@ -69,50 +69,127 @@ conjecture numbers in this chapter are those of the GO-16 statement
 <li>The campaign as a whole: <code>[exploratory]</code>, pending an operational face. Until
   2026-11-21 the row&rsquo;s status read &ldquo;theorems netted&rdquo;; VI-35 corrected that.</li>
 </ul>
+<p>Three terms recur. A statement is <strong>governed</strong> when a registration sealed before the
+run names the harness, the seed and the pass bars. It is <strong>netted</strong> when a committed
+numerical harness, built to fail if the statement is false, passes; a net can refute a
+statement and cannot prove one. A <strong>fresh-context pass</strong> is a re-derivation by a
+verifier that has not seen the working of the session that wrote the proof.</p>
 <h2 id="the-disclosure-game">The disclosure game</h2>
 <p>A private type $X\sim\mathcal N(0,I_n)$ is known to the encoder. The encoder commits
 to a record</p>
-<p>$$ A = FX + W,\qquad W\sim\mathcal N(0,\Sigma_w)\ \text{independent of } X, $$</p>
-<p>with $F\in\mathbb R^{m\times n}$. A matrix $S\in\mathbb R^{m\times n}$ is the
-value-ideal policy, the record the encoder would keep if nobody were reading. (In
-this chapter $S$ is that matrix, following the row and the paper. It is not the
-holder of Chapter 24.) The value loss is</p>
-<p>$$ L_{\mathrm{val}} = \lVert F-S\rVert_F^2 + \operatorname{tr}\Sigma_w . $$</p>
-<p>The reader picks a read $\Theta$ of rank $k$ with $\Theta\Theta^\top=I_k$, observes
-$Y=\Theta A$, and exploits $Z=HX$. The leakage is the variance it resolves,
-$R(\Theta)=\operatorname{tr}\operatorname{Cov}(\mathbb E[Z\mid Y])$. With
-$N=FF^\top+\Sigma_w$ the record covariance and $\lambda&gt;0$ the price of leakage, the
-encoder, committing first, minimizes</p>
-<p>$$ J(F,\Sigma_w) = L_{\mathrm{val}} + \lambda\max_{\Theta}R(\Theta;F,\Sigma_w). $$</p>
-<p>Write $M=H^\top H$ for the exploit weight and $\Sigma_S=S^\top S$ for the value
-weight. The reader&rsquo;s best value is the sum of the $k$ largest eigenvalues of
-$G=N^{-1/2}FMF^\top N^{-1/2}$, by Ky Fan&rsquo;s maximum principle (classical). I write
-$\lVert\cdot\rVert_{(k)}$ for that sum.</p>
-<h2 id="theorem-1-leakage-depends-on-the-policy-only-through-math27">Theorem 1: leakage depends on the policy only through $K$</h2>
+<p>$$ A = FX + W,\qquad W\sim\mathcal N(0,\Sigma_w)\ \text{independent of } X, \tag{28.1} $$</p>
+<p>with $F\in\mathbb R^{m\times n}$ the gain the encoder applies to its type and
+$\Sigma_w\succeq0$ the covariance of noise it adds on purpose, which this chapter
+calls <strong>dither</strong>. A matrix $S\in\mathbb R^{m\times n}$ is the value-ideal policy, the
+record the encoder would keep if nobody were reading. (In this chapter $S$ is that
+matrix, following the row and the paper. It is not the holder of Chapter 24.) The
+value loss charges the distance of the gain from $S$ and the noise power:</p>
+<p>$$ L_{\mathrm{val}} = \lVert F-S\rVert_F^2 + \operatorname{tr}\Sigma_w . \tag{28.2} $$</p>
+<p>Here $\lVert\cdot\rVert_F$ is the Frobenius norm, the root of the sum of squared
+entries. The reader picks a read $\Theta\in\mathbb R^{k\times m}$ of rank $k$, taken
+without loss of generality with $\Theta\Theta^\top=I_k$, observes $Y=\Theta A$, and
+exploits $Z=HX$, where $H$ is a fixed matrix that says which combinations of the type
+the reader can turn into the encoder&rsquo;s loss. Write $N=FF^\top+\Sigma_w$ for the
+covariance of the record. The leakage is the variance of $Z$ that the read resolves,</p>
+<p>$$ R(\Theta)=\operatorname{tr}\operatorname{Cov}\big(\mathbb E[Z\mid Y]\big)
+   =\operatorname{tr}\Big((\Theta N\Theta^\top)^{-1}\,\Theta F M F^\top\Theta^\top\Big),
+   \qquad M=H^\top H . \tag{28.3} $$</p>
+<p>The second form is Gaussian conditioning: $\operatorname{Cov}(X,Y)=F^\top\Theta^\top$
+and $\operatorname{Cov}(Y)=\Theta N\Theta^\top$, so
+$\mathbb E[Z\mid Y]=HF^\top\Theta^\top(\Theta N\Theta^\top)^{-1}Y$. The paper cites this
+step as standard and it is not among the machine-checked lemmas. With $\lambda\gt0$
+the price of a unit of leakage, the encoder, committing first, minimizes</p>
+<p>$$ J(F,\Sigma_w) = L_{\mathrm{val}} + \lambda\max_{\Theta}R(\Theta;F,\Sigma_w). \tag{28.4} $$</p>
+<p>I call $M$ the exploit weight and $\Sigma_S=S^\top S$ the value weight. The paper
+restricts to policies with $N\succ0$ and treats a singular $N$ as the limit of
+$N+\varepsilon I$.</p>
+<p>The reader&rsquo;s best value has a classical form. Substituting
+$U=N^{1/2}\Theta^\top(\Theta N\Theta^\top)^{-1/2}$, which has orthonormal columns,
+turns (28.3) into $\operatorname{tr}(U^\top GU)$, and Ky Fan&rsquo;s maximum principle says
+the largest value of that trace over $k$ orthonormal columns is the sum of the $k$
+largest eigenvalues:</p>
+<p>$$ \max_\Theta R(\Theta)=\sum_{i=1}^{k}\lambda_i(G)=\lVert G\rVert_{(k)},\qquad
+   G=N^{-1/2}FMF^\top N^{-1/2}. \tag{28.5} $$</p>
+<p>Here $\lambda_1(G)\ge\lambda_2(G)\ge\dots$ are the eigenvalues in decreasing order and
+$\lVert\cdot\rVert_{(k)}$ is my notation for the sum of the first $k$. The maximum is
+attained on the span of the top $k$ eigenvectors, and it stops growing with $k$ once
+$k$ exceeds the rank of $HF^\top$.</p>
+<p><img alt="Figure 28.1" src="figures/ch28_fig1.svg" /></p>
+<p><em>Figure 28.1. A schematic of the disclosure game. The encoder holds a private type X and commits to a record A = FX + W, with a gain F and added noise W. Two parties read the same record. The value functional charges the record for departing from the value-ideal policy S and for the noise. The adversary reads k directions of the record, chosen after the policy is fixed, and the variance it resolves of the exploitable combination HX is charged at price lambda. The encoder minimizes the sum of the two charges. Schematic of the definitions (28.1) to (28.4); it shows no measurement.</em></p>
+<h2 id="theorem-1-leakage-depends-on-the-policy-only-through-math61">Theorem 1: leakage depends on the policy only through $K$</h2>
 <p>The <strong>revelation operator</strong> is</p>
-<p>$$ K = F^\top N^{-1}F,\qquad \operatorname{Cov}(X\mid A)=I-K,\qquad 0\preceq K\preceq I . $$</p>
+<p>$$ K = F^\top N^{-1}F,\qquad \operatorname{Cov}(X\mid A)=I-K,\qquad 0\preceq K\preceq I . \tag{28.6} $$</p>
+<p>It is the part of the type&rsquo;s unit covariance that the whole record resolves. An
+eigenvalue of $K$ equal to 1 marks a direction of the type the record gives away, an
+eigenvalue 0 a direction it hides, and a value between is partial revelation; in one
+dimension $K=f^2/(f^2+w)$, the fraction of the record&rsquo;s variance that is signal.</p>
 <p>Theorem 1 has three parts, <code>[predicted]</code> at their scope (ledger row GO-16,
 registration 090; re-checked by the fresh-context audit VI-30, which found them
 standing).</p>
-<p>(i) The nonzero eigenvalues of $G$ and of $M^{1/2}KM^{1/2}$ coincide, so the leakage
-is $\lambda\lVert M^{1/2}KM^{1/2}\rVert_{(k)}$. Two policies with the same $K$ leak
-the same.</p>
+<p>(i) The nonzero eigenvalues of $G$ and of $M^{1/2}KM^{1/2}$ coincide, so the priced
+leakage is</p>
+<p>$$ \lambda\max_\Theta R(\Theta)=\lambda\,\lVert M^{1/2}KM^{1/2}\rVert_{(k)} . \tag{28.7} $$</p>
+<p>Two policies with the same $K$ leak the same.</p>
 <p>(ii) For $m\ge n$ and $S$ of full column rank, the least value cost of achieving a
 given $K$ is</p>
-<p>$$ C(K)=\operatorname{tr}\big(S(I-K)S^\top\big), $$</p>
-<p>attained by <strong>shrink-and-dither</strong>: $F^\star=SK$, $\Sigma_w^\star=SK(I-K)S^\top$, so
-that $N^\star=SKS^\top$. The case $m&lt;n$ adds a rank constraint on $K$ and is left
-open in the paper. For $m&gt;n$ the attaining $N^\star$ is singular and the attainment
-is in the limit sense (corrected 2026-11-20, VI-30; the earlier text said the harness
-checks singular and projection $K$, and it does not).</p>
+<p>$$ C(K)=\operatorname{tr}\big(S(I-K)S^\top\big)=\operatorname{tr}\big(\Sigma_S(I-K)\big), \tag{28.8} $$</p>
+<p>attained by <strong>shrink-and-dither</strong>:</p>
+<p>$$ F^\star=SK,\qquad \Sigma_w^\star=SK(I-K)S^\top,\qquad N^\star=SKS^\top . \tag{28.9} $$</p>
+<p>The case $m\lt n$ adds a rank constraint on $K$ and is left open in the paper. For
+$m\gt n$ the attaining $N^\star$ is singular and the attainment is in the limit sense
+(corrected 2026-11-20, VI-30; the earlier text said the harness checks singular and
+projection $K$, and it does not).</p>
 <p>(iii) The game is therefore the convex semidefinite program</p>
 <p>$$ \min_{0\preceq K\preceq I}\ \operatorname{tr}\big(\Sigma_S(I-K)\big)
    +\lambda\,\lVert M^{1/2}KM^{1/2}\rVert_{(k)}
-   \;=\;\min_{0\preceq K\preceq I}\ \max_{W\in\mathcal W_k}\ \mathcal L(K,W), $$</p>
+   \;=\;\min_{0\preceq K\preceq I}\ \max_{W\in\mathcal W_k}\ \mathcal L(K,W), \tag{28.10} $$</p>
 <p>with $\mathcal L(K,W)=\operatorname{tr}(\Sigma_S(I-K))+\lambda\operatorname{tr}(WM^{1/2}KM^{1/2})$
 and $\mathcal W_k=\{0\preceq W\preceq I,\ \operatorname{tr}W=k\}$ the reader&rsquo;s mixed
 attention operators. Both sets are compact and convex and $\mathcal L$ is bilinear,
 so a saddle point $(K^\ast,W^\ast)$ exists.</p>
+<p><strong>The argument.</strong> For (i), put $B=N^{-1/2}F$. Then $G=BMB^\top$ and $K=B^\top B$, and
+$BMB^\top$ has the same nonzero eigenvalues as $M^{1/2}B^\top BM^{1/2}$, because a
+product $XY$ and the product $YX$ always share their nonzero spectrum. For the lower
+bound in (ii), write $P=N^{1/2}$, so that $F=PB$ and $\Sigma_w=N-FF^\top$, and let
+$T=SB^\top$ with symmetric part $Q=\tfrac12(T+T^\top)$. Expanding (28.2),</p>
+<p>$$ L_{\mathrm{val}}=\operatorname{tr}(SS^\top)+\operatorname{tr}P^2-2\operatorname{tr}(PQ)
+   \;\ge\;\operatorname{tr}(SS^\top)-\operatorname{tr}Q^2
+   \;\ge\;\operatorname{tr}(SS^\top)-\operatorname{tr}(TT^\top)
+   =\operatorname{tr}\big(S(I-K)S^\top\big). \tag{28.11} $$</p>
+<p>The first inequality is $\operatorname{tr}((P-Q)^2)\ge0$. The second is
+$\operatorname{tr}Q^2=\tfrac12[\operatorname{tr}T^2+\operatorname{tr}TT^\top]\le\operatorname{tr}TT^\top$,
+which holds because $\operatorname{tr}TT^\top-\operatorname{tr}T^2=\tfrac12\lVert T-T^\top\rVert_F^2\ge0$.
+The last step is $TT^\top=SB^\top BS^\top=SKS^\top$. For attainment, substitute (28.9):
+$N^\star=SK^2S^\top+SK(I-K)S^\top=SKS^\top$ by $K^2+K(I-K)=K$, and the cost is
+$\operatorname{tr}(S(I-K)^2S^\top)+\operatorname{tr}(SK(I-K)S^\top)=\operatorname{tr}(S(I-K)S^\top)$
+by $(I-K)^2+K(I-K)=I-K$. That the policy (28.9) has revelation operator $K$ is a
+computation with the singular value decomposition of $S$, which uses the full column
+rank. For (iii), the sum of the $k$ largest eigenvalues of a symmetric matrix $G$ is
+$\max_{W\in\mathcal W_k}\operatorname{tr}(WG)$ (Ky Fan again), a maximum of linear
+functions and therefore convex; a linear term plus a convex term is convex, and a
+bilinear function on two compact convex sets has a saddle point (von Neumann, Sion).
+The two ring identities and the two trace inequalities are machine-checked (see
+&ldquo;Machine checking&rdquo; below). The spectrum coincidence, the singular value step, Ky
+Fan&rsquo;s principle and saddle existence are cited as standard and are not formalized.</p>
+<p><strong>Worked example 1: one contested coordinate.</strong> This is an illustration of the
+definitions, computed by hand; the same instance is the exact two-coordinate example
+of the governed harness. Take $n=m=2$, $S=\operatorname{diag}(1,\sqrt2)$ so that
+$\Sigma_S=\operatorname{diag}(1,2)$, $M=\operatorname{diag}(4,1)$, $\lambda=1$ and
+$k=1$. Choose $K=\operatorname{diag}(\tfrac14,1)$. Then (28.9) gives
+$F^\star=\operatorname{diag}(\tfrac14,\sqrt2)$,
+$\Sigma_w^\star=\operatorname{diag}(1\cdot\tfrac14\cdot\tfrac34,\,0)=\operatorname{diag}(\tfrac{3}{16},0)$
+and $N^\star=\operatorname{diag}(\tfrac1{16}+\tfrac3{16},\,2)=\operatorname{diag}(\tfrac14,2)$.
+Check (28.6): $F^{\star\top}N^{\star-1}F^\star=\operatorname{diag}(\tfrac1{16}/\tfrac14,\,2/2)=\operatorname{diag}(\tfrac14,1)$.
+The value loss (28.2) is $(\tfrac14-1)^2+\tfrac3{16}=\tfrac9{16}+\tfrac3{16}=\tfrac34$,
+and (28.8) gives the same number, $1\cdot(1-\tfrac14)+2\cdot0=\tfrac34$. The leakage
+matrix is $M^{1/2}KM^{1/2}=\operatorname{diag}(4\cdot\tfrac14,\,1\cdot1)=\operatorname{diag}(1,1)$,
+and directly $G=\operatorname{diag}\big((\tfrac1{16}\cdot4)/\tfrac14,\ (2\cdot1)/2\big)=\operatorname{diag}(1,1)$,
+as (i) says. The reader&rsquo;s best single direction resolves 1, so $J=\tfrac34+1=\tfrac74$.
+Compare two policies that do not dither. Full revelation, $K=I$, costs nothing and
+leaks the largest weight, $J=4$. Hiding the first coordinate, $K=\operatorname{diag}(0,1)$,
+costs $1$ and leaks $1$, $J=2$. The partial policy beats both, and the two
+eigenvalues of the leakage matrix are equal. Worked example 2 below finds $\tfrac74$
+as the optimum from the corrected Theorem 3.</p>
 <p><strong>Attribution.</strong> Parametrizing a Gaussian disclosure game by the posterior covariance
 and recasting it as a semidefinite program is imported machinery (Sayin, Akyol and
 Başar; Tamura), and the operator theory of the sum of the largest eigenvalues is
@@ -126,47 +203,93 @@ instrument, with the shrink-and-dither attainment. The sweep behind this checked
 citations against their primary pages: 13 verified, 2 corrected, 1 not verifiable at
 its primary source (Tamura), which is carried with that caveat.</p>
 <p><strong>Dither, and three corrections.</strong> A noiseless record ($\Sigma_w=0$, $F$ of full row
-rank) has $K$ idempotent: revelation is all or nothing in each direction. Fractional
-revelation needs $\Sigma_w\ne0$. The row records this corollary&rsquo;s history. Version 0.1 conjectured that the optimum never
+rank) has $K=F^\top(FF^\top)^{-1}F$, which is idempotent: revelation is all or nothing
+in each direction. Rescaling a noiseless record shields nothing, because the reader
+rescales it back. Fractional revelation needs $\Sigma_w\ne0$. In one coordinate the
+mechanism is a completion of squares. A gain $f$ with noise variance $w$ has revealed
+fraction $\rho=f^2/(f^2+w)$, so $w=f^2(1-\rho)/\rho$, and its cost against the ideal
+gain $s$ is</p>
+<p>$$ (f-s)^2+\frac{f^2(1-\rho)}{\rho}\;=\;s^2(1-\rho)+\frac{(f-\rho s)^2}{\rho}, \tag{28.12} $$</p>
+<p>least at $f=\rho s$, $w=\rho(1-\rho)s^2$, where it equals $s^2(1-\rho)$. Of that
+least cost, the part $s^2(1-\rho)^2$ is paid in shrinking the gain and the part
+$s^2\rho(1-\rho)$ in noise; in Worked example 1 these are $\tfrac9{16}$ and
+$\tfrac3{16}$. The row records this corollary&rsquo;s history. Version 0.1 conjectured that the optimum never
 dithers; that conjecture is refuted by the corollary. Version 0.2 then explained the
 probe that had suggested it as an instrument artifact; the first fresh-context pass
 (<code>paper/GO16-R-IND-5-NOTES.md</code>, finding 8) refuted that explanation, and a
 measurement replaced it: the probe&rsquo;s instances have optima that are close to
-projections and need almost no dither. Version 0.3 went on to say that generic
+projections and need almost no dither. In the governed run that measurement (gate
+V10 of registration 090, a measurement and not a pass bar) gives a required dither
+trace below $2\times10^{-12}$ at three of the probe&rsquo;s four cells and $0.027$ at the
+fourth, where the fractional part of $K$ is $0.114$. Version 0.3 went on to say that generic
 instances whose weights do not commute behave the same way; that is contradicted by
-the harness&rsquo;s own random instance and is withdrawn (VI-30). All-or-nothing noiseless
+the harness&rsquo;s own random instance, whose optimal $K$ has eigenvalues $0.461$ and
+$0.060$ at the governed seed, and is withdrawn (VI-30). All-or-nothing noiseless
 Gaussian disclosure also has published instances (Sayin and Başar; arXiv:2602.19292).</p>
 <p><strong>Commitment.</strong> By part (iii), minimax equals maximin in the reduced game whose
 reader strategy is $W$, a reader who may condition its read on the encoder&rsquo;s policy
 $(F,\Sigma_w)$. The first pass (finding 9) narrowed an earlier, wider claim to this
-game. VI-30 narrowed it again: conditioning on $N$ alone is not enough. The row&rsquo;s
+game. VI-30 narrowed it again: conditioning on $N$ alone is not enough. The paper&rsquo;s
+example has $N=I$, $M=I$ and $c=0.8$: the policies $F_1=c\,e_1e_1^\top$ and
+$F_2=c\,e_1e_2^\top$, each with $\Sigma_w=I-FF^\top$, have the same $N$, and the
+attention $W=e_1e_1^\top$ resolves $c^2=0.64$ against the first and $0$ against the
+second. The row&rsquo;s
 body text still says &ldquo;$N$-conditioned&rdquo;; the row&rsquo;s Notice says that text predates the
 audit. The game in which the reader commits to a mixture over fixed instruments
 $\Theta$ is a different game, treated under Theorem 6 below.</p>
+<p><img alt="Figure 28.2" src="figures/ch28_fig2.svg" /></p>
+<p><em>Figure 28.2. The least cost of revealing a fraction rho of one coordinate, in units of the value weight, from (28.12). The total is the straight line 1 - rho. It splits into the cost of shrinking the gain, (1 - rho) squared, and the cost of the added noise, rho (1 - rho), which is largest at rho = 1/2. At rho = 1/4, the contested coordinate of Worked example 1, the two parts are 9/16 and 3/16. A record with no added noise can sit only at the two ends, rho = 0 or rho = 1. Drawn from the formula; it shows no measurement.</em></p>
 <h2 id="theorem-2-the-partition-and-the-tie">Theorem 2: the partition and the tie</h2>
-<p>Let $(K^\ast,W^\ast)$ be a saddle point, $G^\ast=M^{1/2}K^\ast M^{1/2}$ and
-$\Delta^\ast=\lambda M^{1/2}W^\ast M^{1/2}-\Sigma_S$. Theorem 2 is <code>[predicted]</code> at
+<p>Let $(K^\ast,W^\ast)$ be a saddle point of (28.10), and set</p>
+<p>$$ G^\ast=M^{1/2}K^\ast M^{1/2},\qquad \Delta^\ast=\lambda M^{1/2}W^\ast M^{1/2}-\Sigma_S . \tag{28.13} $$</p>
+<p>$G^\ast$ is the leakage matrix the reader faces. $\Delta^\ast$ is the net price of
+revelation: the priced attention the reader puts on each direction, less what the
+encoder would lose by hiding it. Theorem 2 is <code>[predicted]</code> at
 its scope (ledger row GO-16, registration 090; standing after VI-30).</p>
-<p>(i) <em>Pricing.</em> $K^\ast$ minimizes the linear functional $\operatorname{tr}(K\Delta^\ast)$.
+<p>(i) <em>Pricing.</em> $K^\ast$ minimizes the linear functional $\operatorname{tr}(K\Delta^\ast)$
+over $0\preceq K\preceq I$.
 On the negative eigenspace of $\Delta^\ast$, $K^\ast=I$: these directions are
 revealed. They are of two kinds, <strong>conceded</strong> (full attention is still priced below
 the value) and <strong>submerged</strong> (the reader ignores them). On the positive eigenspace,
 $K^\ast=0$: <strong>blacked out</strong>. Every eigenvector of $K^\ast$ with a fractional
 eigenvalue lies in $\ker\Delta^\ast$: <strong>contested</strong>, where the reader&rsquo;s mixed
-attention prices revelation to exact encoder indifference,
-$\lambda M^{1/2}W^\ast M^{1/2}=\Sigma_S$.</p>
-<p>(ii) <em>Attention.</em> $W^\ast$ maximizes $\operatorname{tr}(WG^\ast)$ over $\mathcal W_k$.</p>
+attention prices revelation to exact encoder indifference,</p>
+<p>$$ \lambda M^{1/2}W^\ast M^{1/2}=\Sigma_S\quad\text{on the contested directions.} \tag{28.14} $$</p>
+<p>(ii) <em>Attention.</em> $W^\ast$ maximizes $\operatorname{tr}(WG^\ast)$ over $\mathcal W_k$:
+it is the projector onto the eigenvalues of $G^\ast$ above $\lambda_k(G^\ast)$, plus a
+part supported on the eigenspace of $\lambda_k(G^\ast)$.</p>
 <p>(iii) <em>Tie.</em> If $W^\ast$ has an eigenvalue strictly between 0 and 1 (the reader
-mixes), then $\lambda_k(G^\ast)=\lambda_{k+1}(G^\ast)$.</p>
+mixes), then</p>
+<p>$$ \lambda_k(G^\ast)=\lambda_{k+1}(G^\ast). \tag{28.15} $$</p>
+<p><strong>The argument.</strong> Collect the terms of $\mathcal L$ that contain $K$:
+$\mathcal L(K,W^\ast)=\operatorname{tr}\Sigma_S+\operatorname{tr}(K\Delta^\ast)$. At a
+saddle, $K^\ast$ minimizes this over $0\preceq K\preceq I$, and a linear functional
+on that set is minimized by putting $K=I$ where $\Delta^\ast$ is negative and $K=0$
+where it is positive; only on the kernel of $\Delta^\ast$ is the encoder indifferent,
+so only there can $K^\ast$ be fractional. That is (i), and (ii) is the same statement
+for the reader, with Ky Fan&rsquo;s equality cases. For (iii), suppose
+$\lambda_k(G^\ast)\gt\lambda_{k+1}(G^\ast)$. Then the top $k$ eigenvalues are separated
+from the rest, the only maximizer of $\operatorname{tr}(WG^\ast)$ is the projector
+onto the top $k$ eigenvectors, and a projector has eigenvalues 0 and 1 only. So a
+$W^\ast$ with a fractional eigenvalue forces the tie.</p>
 <p>Part (iii) is one direction only. The tie has an ancestor in the coalescence of
 eigenvalues at optimizers of sums of largest eigenvalues (Overton and Womersley), and
 the equalization it resembles in poker, Blotto and security games is published
 folklore. The row records the partition with indifference pricing as its own.</p>
+<p>In Worked example 1 the saddle attention is $W^\ast=\operatorname{diag}(\tfrac14,\tfrac34)$
+(derived under Theorem 3). Then
+$\Delta^\ast=\operatorname{diag}(4\cdot\tfrac14-1,\ 1\cdot\tfrac34-2)=\operatorname{diag}(0,-\tfrac54)$.
+The first coordinate is in the kernel and is contested, with $K^\ast_{11}=\tfrac14$;
+the second is negative and revealed; $W^\ast$ has fractional eigenvalues and
+$\lambda_1(G^\ast)=\lambda_2(G^\ast)=1$.</p>
 <h2 id="theorem-3-what-was-sealed-is-false-and-what-replaced-it">Theorem 3: what was sealed is false, and what replaced it</h2>
-<p><strong>The refutation comes first.</strong> Registration 090 sealed, as part of Theorem 3, that
-in the diagonal game the water level sits at one of the weights $\mu_j$ and that the
-tie $\lambda_k(G^\ast)=\lambda_{k+1}(G^\ast)$ holds if and only if the contested set
-is nonempty. That statement is <code>[refuted]</code> (ledger row NEG-17). It is false on an
+<p><strong>The refutation comes first.</strong> Registration 090 sealed, as part of Theorem 3, the
+following statement about the diagonal game, in which $\Sigma_S$ and $M$ are diagonal
+with entries $s_i^2$ and $\mu_i$:</p>
+<p>$$ \text{sealed, and false:}\qquad t^\ast\in\{\mu_1,\dots,\mu_n\}\quad\text{and}\quad
+   \lambda_k(G^\ast)=\lambda_{k+1}(G^\ast)\iff\text{the contested set is nonempty}. \tag{28.16} $$</p>
+<p>Here $t^\ast$ is the water level defined below. That statement is <code>[refuted]</code> (ledger
+row NEG-17). It is false on an
 open set of the parameters its own hypotheses allow. A fresh-context re-check three
 months after the seal (VI-30, 2026-11-20) found the missing case: the level can be
 zero. The witness is $\mu=(5,3,2,1)$, $s^2=(10,0.1,0.1,0.1)$, $\lambda=1$, $k=2$.
@@ -174,45 +297,70 @@ There $J(0)=5.3$ is below the value at every $\mu_j$, the optimum is
 $K^\ast=\operatorname{diag}(1,0,0,0)$, and the tie holds at zero,
 $\lambda_2=\lambda_3=0$, with no contested coordinate. It was confirmed two ways, from
 the paper&rsquo;s own function $J(t)$ and by brute force over $\rho\in[0,1]^4$.</p>
+<p>The arithmetic can be redone by hand with the function $J(t)$ of (28.17) below. The
+first coordinate has $\lambda\mu_1=5\lt10=s_1^2$ and is conceded; the other three
+have $\lambda\mu_i\gt s_i^2$ and are shieldable. At $t=0$ the conceded coordinate
+contributes $\lambda\mu_1=5$ and each shieldable one its full $s_i^2=0.1$, so
+$J(0)=5.3$. At the weights, $J(1)=2+4+0.1\cdot\tfrac23+0.1\cdot\tfrac12=6.117$,
+$J(2)=4+3+0.1\cdot\tfrac13=7.033$, $J(3)=6+2=8$ and $J(5)=10$. The slope of $J$ at
+zero is $\lambda(k-1)-(0.1/3+0.1/2+0.1/1)=1-0.183=0.817$, which is positive, so $J$
+rises from $t=0$ and the minimum is there. At the optimum the leakage matrix is
+$G^\ast=\operatorname{diag}(5,0,0,0)$: its second and third eigenvalues are both zero,
+the tie holds, and nothing is contested.</p>
 <p>The governed run of 090 passed (9/9). It passed because the gate that should have
 tested the &ldquo;if and only if&rdquo; (V6) was circular by construction, checking
 $\sum_i\theta_i=k$ against a slack defined as $k$ minus that sum, and because no
-instance it ran was in the blackout regime. The first fresh-context pass in August
+instance it ran was in the blackout case. The first fresh-context pass in August
 had already flagged V6 as circular (finding 10) and had already found one fault in
-the same clause (finding 7); the two-regime statement written to repair it was the
+the same clause (finding 7); the two-case statement written to repair it was the
 one that missed the blackout. Registration 090&rsquo;s file is unchanged; the refutation is
 disclosed in its registry row. Its only hash field, like 091&rsquo;s, records the harness&rsquo;s
 hash, not a content hash of the registration&rsquo;s own text, and 090&rsquo;s harness was hardened
 for CI after the governed run; re-running the sealed harness reproduces the governed
 verdict (VI-25, <code>prereg/SEAL-DISCLOSURES.json</code>). Chapter 16 carries this negative as NEG-17 and draws
 the lesson there: a passing gate certifies only what it can fail.</p>
-<p><strong>The corrected statement, at its grade.</strong> What follows is netted, ungoverned and
+<p>How common the missed case is can be read from the net written after the
+refutation. <code>experiments/verify_go16_diagonal.py</code> draws 601 instances (seed
+20261122) and examines every optimal level of each that is zero or a weight, 633
+levels in all. Of these, 394 are at zero, and the sealed statement fails at each of
+the 394 (<code>results/GO16-diagonal.json</code>, fields <code>regime_counts</code> and
+<code>old_statement_violations</code>). The net is ungoverned, and the count describes its own
+sampler, not a population.</p>
+<p><img alt="Figure 28.3" src="figures/ch28_fig3.svg" /></p>
+<p><em>Figure 28.3. The function J(t) of the corrected Theorem 3 on the instance that refuted the sealed statement: weights (5, 3, 2, 1), value weights (10, 0.1, 0.1, 0.1), price 1, attention budget 2. J is convex and piecewise linear, and here it rises from t = 0, so the attention water level is 0. The sealed statement placed the level at one of the weights, marked on the curve, and J is larger at every one of them than its value 5.3 at 0. This is the blackout case the sealed statement missed.</em></p>
+<h2 id="the-corrected-statement-at-its-grade">The corrected statement, at its grade</h2>
+<p>What follows is netted, ungoverned and
 not re-registered. The NEG-17 row describes the corrected statement as &ldquo;a proposal,
 not yet proved&rdquo;. The later audit rows VI-33 and VI-35 record that a fresh-context
 agent re-derived its core by hand and found it right, with the fixes below. No
 registration governs it and I do not give it a class.</p>
 <p>Let $\Sigma_S=\operatorname{diag}(s_1^2,\dots,s_n^2)\succ0$,
-$M=\operatorname{diag}(\mu_1,\dots,\mu_n)$, $1\le k&lt;n$, $\lambda&gt;0$, with (G1) the
+$M=\operatorname{diag}(\mu_1,\dots,\mu_n)$, $1\le k\lt n$, $\lambda\gt0$, with (G1) the
 $\mu_i$ distinct and positive and (G2) $\lambda\mu_i\ne s_i^2$ for all $i$. Call $i$
-conceded, $i\in\mathcal C$, if $\lambda\mu_i&lt;s_i^2$, and shieldable,
-$i\in\mathcal H$, if $\lambda\mu_i&gt;s_i^2$. Define, for $t\ge0$,</p>
+conceded, $i\in\mathcal C$, if $\lambda\mu_i\lt s_i^2$, and shieldable,
+$i\in\mathcal H$, if $\lambda\mu_i\gt s_i^2$. Write $(x)_+=\max(x,0)$. Define, for $t\ge0$,</p>
 <p>$$ J(t)=\lambda kt+\sum_{i\in\mathcal C}\lambda(\mu_i-t)_+
-   +\sum_{i\in\mathcal H}s_i^2\Big(1-\frac{t}{\mu_i}\Big)_+ , $$</p>
-<p>which is convex and piecewise linear. A diagonal optimum
-$K^\ast=\operatorname{diag}(\rho_i)$ exists, and the diagonal optima are exactly
-$\rho_i=1$ on $\mathcal C$ and $\rho_i=\min(1,t^\ast/\mu_i)$ on $\mathcal H$, for
-$t^\ast$ a minimizer of $J$. The <strong>attention water level</strong> $t^\ast$ falls in one of
-three regimes:</p>
+   +\sum_{i\in\mathcal H}s_i^2\Big(1-\frac{t}{\mu_i}\Big)_+ , \tag{28.17} $$</p>
+<p>which is convex and piecewise linear, with breakpoints at the weights $\mu_i$. A
+diagonal optimum $K^\ast=\operatorname{diag}(\rho_i)$ exists, and the diagonal optima
+are exactly</p>
+<p>$$ \rho_i=1\ \ (i\in\mathcal C),\qquad \rho_i=\min\Big(1,\frac{t^\ast}{\mu_i}\Big)\ \ (i\in\mathcal H),
+   \qquad t^\ast\in\arg\min_{t\ge0}J(t). \tag{28.18} $$</p>
+<p>The number $t^\ast$ is the <strong>attention water level</strong>. The minimizers of $J$ form a
+closed interval whose end points are weights or zero, and the optimum is unique
+exactly when (28.18) gives the same $\rho$ along that interval. The level falls in one
+of three cases:</p>
 <ul>
 <li><strong>blackout</strong>, $t^\ast=0$, optimal if and only if</li>
 </ul>
-<p>$$ J'(0+)=\lambda\big(k-\lvert\mathcal C\rvert\big)-\sum_{i\in\mathcal H}\frac{s_i^2}{\mu_i}\ \ge\ 0 ; $$</p>
+<p>$$ J'(0+)=\lambda\big(k-\lvert\mathcal C\rvert\big)-\sum_{i\in\mathcal H}\frac{s_i^2}{\mu_i}\ \ge\ 0 ; \tag{28.19} $$</p>
 <ul>
 <li>a positive level with the contested set nonempty;</li>
 <li>a positive level with the contested set empty.</li>
 </ul>
 <p>With $g_i=\mu_i\rho_i$ the leak a coordinate offers and $\theta_i$ the reader&rsquo;s
-attention on it, the classes are:</p>
+attention on it (the $i$-th diagonal entry of $W^\ast$, the probability that the
+reader watches coordinate $i$), the classes are:</p>
 <table>
 <thead>
 <tr>
@@ -225,25 +373,25 @@ attention on it, the classes are:</p>
 <tbody>
 <tr>
 <td>conceded</td>
-<td>$\lambda\mu_i&lt;s_i^2$, $\mu_i&gt;t^\ast$</td>
+<td>$\lambda\mu_i\lt s_i^2$, $\mu_i\gt t^\ast$</td>
 <td>$1$</td>
 <td>$1$</td>
 </tr>
 <tr>
 <td>contested</td>
-<td>$\lambda\mu_i&gt;s_i^2$, $\mu_i&gt;t^\ast&gt;0$</td>
+<td>$\lambda\mu_i\gt s_i^2$, $\mu_i\gt t^\ast\gt0$</td>
 <td>$t^\ast/\mu_i$</td>
 <td>$s_i^2/(\lambda\mu_i)$</td>
 </tr>
 <tr>
 <td>level</td>
-<td>$\mu_j=t^\ast&gt;0$</td>
+<td>$\mu_j=t^\ast\gt0$</td>
 <td>$1$</td>
 <td>the slack, in $[0,\min(1,s_j^2/(\lambda\mu_j))]$</td>
 </tr>
 <tr>
 <td>submerged</td>
-<td>$\mu_i&lt;t^\ast$</td>
+<td>$\mu_i\lt t^\ast$</td>
 <td>$1$</td>
 <td>$0$</td>
 </tr>
@@ -257,15 +405,202 @@ attention on it, the classes are:</p>
 </table>
 <p>On a contested coordinate $g_i=t^\ast$ exactly, and the reader&rsquo;s mixing frequency is
 the ratio of shielding cost to priced attention, fixed by the encoder&rsquo;s indifference.
+The slack on the level coordinate is what remains of the budget,
+$\theta_j=J'(\mu_j+)/\lambda$, the right-hand slope of $J$ at the level.
 The tie statement, corrected, is</p>
 <p>$$ \lambda_k(G^\ast)=\lambda_{k+1}(G^\ast)=t^\ast
-   \iff t^\ast=0\ \text{or the contested set is nonempty}, $$</p>
+   \iff t^\ast=0\ \text{or the contested set is nonempty}, \tag{28.20} $$</p>
 <p>that is, if and only if some coordinate is contested or blacked out. At a positive
 level with nothing contested every $\theta_i$ is 0 or 1 and the top $k$ eigenvalues
 are strictly separated; the example $\mu=(4,2.5,1.8)$, $s^2=(5,5,5)$, $\lambda=1$,
 $k=2$ (all conceded, $\theta=(1,1,0)$) is the first pass&rsquo;s own witness.</p>
+<p><strong>The argument, as the paper gives it.</strong> <em>Diagonality.</em> The program (28.10) is convex
+and is unchanged when $K$ is replaced by $DKD$ for any diagonal matrix $D$ of signs,
+because $\Sigma_S$ and $M$ commute with $D$. Averaging an optimum over the $2^n$ sign
+matrices keeps it feasible, does not raise the objective, and returns its diagonal.
+So a diagonal optimum exists. <em>One coordinate.</em> At a diagonal $K$, coordinate $i$
+costs $s_i^2(1-\rho_i)$ by (28.12) and offers the leak $\mu_i\rho_i$. <em>The level.</em> The
+sum of the $k$ largest entries of a nonnegative vector $g$ has the representation</p>
+<p>$$ \sum_{i=1}^{k}g_{(i)}=\min_{t\ge0}\Big[kt+\sum_{i}(g_i-t)_+\Big], \tag{28.21} $$</p>
+<p>where $g_{(1)}\ge g_{(2)}\ge\dots$ are the entries sorted, and $k\lt n$ puts the
+minimizing $t$ at or above zero. Substituting (28.21) into the diagonal program makes
+it jointly convex in $(\rho,t)$ and separable at fixed $t$: coordinate $i$ minimizes
+$s_i^2(1-\rho_i)+\lambda(\mu_i\rho_i-t)_+$ over $\rho_i\in[0,1]$. That function is
+linear with slope $-s_i^2$ while $\mu_i\rho_i\lt t$ and linear with slope
+$\lambda\mu_i-s_i^2$ above. A conceded coordinate has both slopes negative and goes to
+$\rho_i=1$. A shieldable coordinate has a negative slope followed by a positive one
+and stops at the kink, $\rho_i=\min(1,t/\mu_i)$. Two linear pieces leave no interior
+optimum except the kink, and this is where the tie comes from: every contested
+coordinate is driven to offer exactly $t$. Putting these minimizers back gives
+(28.17), and minimizing over $t$ gives (28.18); convexity gives (28.19). The reader&rsquo;s
+attention is a subgradient of (28.21), which is 1 above the level, 0 below it and
+free on it with $\sum_i\theta_i=k$, and the encoder&rsquo;s first-order conditions fix the
+rest: equality $\lambda\mu_i\theta_i=s_i^2$ at a contested kink, an upper cap at a
+level coordinate, a lower bound at a blacked-out one. <em>The tie.</em> At a positive level
+with $c\ge1$ contested coordinates, $a$ coordinates above the level and $\ell\in\{0,1\}$
+level coordinates, the budget reads $k=a+\sum_{\text{contested}}\theta_i+\ell\theta_j$
+with every contested $\theta_i$ strictly between 0 and 1, so $a\lt k\lt a+c+\ell$ and
+both $\lambda_k$ and $\lambda_{k+1}$ fall in the group of entries equal to $t^\ast$.
+In blackout, (28.19) forces $\lvert\mathcal C\rvert\lt k$, the leakage matrix has only
+$\lvert\mathcal C\rvert$ nonzero entries, and both $\lambda_k$ and $\lambda_{k+1}$ are
+zero. At a positive level with nothing contested, every $\rho_i=1$, the spectrum is
+the distinct $\mu_i$ and there is no tie.</p>
+<p>Of this argument, the per-coordinate identity (28.12) and the one-flip averaging step
+are machine-checked. The sign-averaging argument as a whole, the level assembly and
+the counting are prose, and the net checks the diagonal program only: the paper says
+&ldquo;the diagonalization step is proved, not netted&rdquo;.</p>
+<h2 id="two-instances-of-the-water-level">Two instances of the water level</h2>
+<p>Both instances are pinned, hand-derived values that the governed harness of
+registration 090 reproduces (its gates V8, and V5 and V6); the registration declares
+them committed-value reproductions, not out-of-sample tests. The arithmetic below is
+an illustration of (28.17) to (28.20) that a reader can redo.</p>
+<p><strong>Worked example 2: two coordinates.</strong> Take Worked example 1: $\mu=(4,1)$,
+$s^2=(1,2)$, $\lambda=1$, $k=1$. Coordinate 1 has $\lambda\mu_1=4\gt1$ and is
+shieldable; coordinate 2 has $\lambda\mu_2=1\lt2$ and is conceded. So
+$J(t)=t+(1-t)_++(1-t/4)_+$. On $[0,1]$ the slope is $1-1-\tfrac14=-\tfrac14$; on
+$[1,4]$ it is $1-\tfrac14=\tfrac34$. The minimum is at $t^\ast=1$, with
+$J(1)=1+0+\tfrac34=\tfrac74$, against $J(0)=2$ and $J(4)=4$, the two undithered
+policies of Worked example 1. Coordinate 1 is contested with $\rho_1=t^\ast/\mu_1=\tfrac14$
+and attention $\theta_1=s_1^2/(\lambda\mu_1)=\tfrac14$. Coordinate 2 sits at the
+level, $\mu_2=t^\ast$, fully revealed, and takes the slack
+$\theta_2=1-\tfrac14=\tfrac34$, which is also the right-hand slope of $J$ at 1. The
+reader watches the shielded coordinate a quarter of the time. The governed run
+records $J=1.75$, $t=1$, $\theta=(0.25,0.75)$, and a direct numerical minimization of
+(28.4) over full matrices that lands at $1.750002$.</p>
+<p><strong>Worked example 3: six coordinates, four classes.</strong> Take
+$\mu=(4,\ 2.5,\ 1.8,\ 1,\ 0.55,\ 0.3)$, $s^2=(0.5,\ 3,\ 0.4,\ 2,\ 0.3,\ 0.25)$,
+$\lambda=1$, $k=2$. Coordinates 2 and 4 are conceded ($2.5\lt3$, $1\lt2$); the other
+four are shieldable. So</p>
+<p>$$ J(t)=2t+(2.5-t)_++(1-t)_++0.5\Big(1-\frac t4\Big)_++0.4\Big(1-\frac t{1.8}\Big)_+
+   +0.3\Big(1-\frac t{0.55}\Big)_++0.25\Big(1-\frac t{0.3}\Big)_+ . \tag{28.22} $$</p>
+<p>The slope of (28.22) on each stretch between breakpoints is:</p>
+<table>
+<thead>
+<tr>
+<th>Stretch of $t$</th>
+<th>$[0,0.3]$</th>
+<th>$[0.3,0.55]$</th>
+<th>$[0.55,1]$</th>
+<th>$[1,1.8]$</th>
+<th>$[1.8,2.5]$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slope of $J$</td>
+<td>$-1.726$</td>
+<td>$-0.893$</td>
+<td>$-0.347$</td>
+<td>$+0.653$</td>
+<td>$+0.875$</td>
+</tr>
+</tbody>
+</table>
+<p>For example on $[0.55,1]$ the slope is $2-1-1-0.5/4-0.4/1.8=-0.125-0.222=-0.347$.
+The slope changes sign at $t^\ast=1$, and
+$J(1)=2+1.5+0+0.5\cdot0.75+0.4\cdot0.4444=4.0528$, against $J(0)=4.95$. The classes
+follow from the table of the previous section:</p>
+<table>
+<thead>
+<tr>
+<th>$i$</th>
+<th>$\mu_i$</th>
+<th>$s_i^2$</th>
+<th>Class</th>
+<th>$\rho_i$</th>
+<th>$g_i=\mu_i\rho_i$</th>
+<th>$\theta_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>0.5</td>
+<td>contested</td>
+<td>$1/4$</td>
+<td>1</td>
+<td>$0.5/4=0.125$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.5</td>
+<td>3</td>
+<td>conceded</td>
+<td>1</td>
+<td>2.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.8</td>
+<td>0.4</td>
+<td>contested</td>
+<td>$1/1.8=0.556$</td>
+<td>1</td>
+<td>$0.4/1.8=0.222$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>level</td>
+<td>1</td>
+<td>1</td>
+<td>$0.653$ (slack)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.55</td>
+<td>0.3</td>
+<td>submerged</td>
+<td>1</td>
+<td>0.55</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.3</td>
+<td>0.25</td>
+<td>submerged</td>
+<td>1</td>
+<td>0.3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The slack is $2-1-0.125-0.222=0.653$, equal to the right-hand slope at $t^\ast$, and
+the attentions sum to $k=2$. The leaks sorted are $2.5,1,1,1,0.55,0.3$: the second
+and third are equal, which is the tie (28.20) at $t^\ast=1$. The reader&rsquo;s value is
+$2.5+1=3.5$ and the encoder&rsquo;s value cost is $0.5\cdot\tfrac34+0.4\cdot\tfrac49=0.553$,
+which sum to $4.0528$. The noise the optimum needs has trace
+$0.5\cdot\tfrac14\cdot\tfrac34+0.4\cdot\tfrac59\cdot\tfrac49=0.0938+0.0988=0.193$,
+all of it on the two contested coordinates. The net prices (28.13) are
+$\Delta^\ast=\operatorname{diag}(0,\,-0.5,\,0,\,-1.347,\,-0.3,\,-0.25)$: zero on the
+contested coordinates and negative on the revealed ones, as Theorem 2(i) requires.</p>
+<p>The governed run of registration 090 (seed 20260822,
+<code>results/go16-partition-verify-governed.json</code>) records the same values:
+$t=1.0$, $J=4.052778$, $\theta=(0.125,1,0.2222,0.6528,0,0)$, tie gap $0.0$ and dither
+trace $0.1925$. Its direct minimization of the full-matrix game reaches $4.0555$,
+above the closed form as it must be. On a rotated copy of the instance a general
+semidefinite solver recovers the fractional eigenvalues of $K$ as $0.555$ and $0.243$
+against $0.556$ and $0.25$ (spectrum error $6.5\times10^{-3}$) and the tie to a
+relative gap of $7\times10^{-4}$. These gates passed. They are the gates of a
+registration whose sealed Theorem 3 is refuted, and this instance has a positive
+level, so it says nothing about the blackout case.</p>
+<p><strong>A flat stretch.</strong> The paper&rsquo;s example $\mu=(4,2,1)$, $s^2=(2,1,0.5)$, $\lambda=1$,
+$k=1$ has every coordinate shieldable and $J(t)=t+2(1-t/4)_++(1-t/2)_++0.5(1-t)_+$,
+with slopes $-0.5$ on $[0,1]$, $0$ on $[1,2]$ and $+0.5$ on $[2,4]$. Every $t$ in
+$[1,2]$ is a minimizer, with $J=3$. At the left end $t^\ast=1$ the third coordinate
+is the level coordinate and its attention is the right-hand slope, $0$; the two
+contested coordinates take $\theta=(2/4,\ 1/2)$, which already sums to $k=1$. This is
+the case in which the level coordinate&rsquo;s attention is not interior and the diagonal
+optimum is not unique.</p>
+<p><img alt="Figure 28.4" src="figures/ch28_fig4.svg" /></p>
+<p><em>Figure 28.4. Worked example 3, the six-coordinate instance. Left: J(t) from (28.22), with its minimum 4.0528 at the water level t = 1; J(0) = 4.95. Right: for each coordinate, the outline is the weight, which is the leak offered at full revelation, and the filled bar is the leak offered at the optimum. The two contested coordinates are shielded down to the level, so three coordinates offer exactly 1 and the second and third largest leaks tie. The reader&rsquo;s attention is printed under each coordinate and sums to 2. Drawn from the formulas and the hand-computed values in the text, which the governed run of registration 090 reproduces.</em></p>
+<h2 id="the-audits-of-the-correction">The audits of the correction</h2>
 <p>The correction was itself corrected twice, and both rounds belong here. VI-33
-(2026-11-20) found the core right, given $\lambda&gt;0$, and found three errors the
+(2026-11-20) found the core right, given $\lambda\gt0$, and found three errors the
 correction had introduced: a false non-uniqueness clause, a claim that the level
 coordinate&rsquo;s attention is always interior (it can be 0 or the cap at the end of a
 flat stretch of $J$), and a remark that mixing happens only on contested coordinates.
@@ -276,13 +611,25 @@ minor error: a fractional entry of $W^\ast$ does not force mixing, a fractional
 eigenvalue does. The net now has nine checks (603 cases, 317 flat stretches, 0
 violations, 9/9), requires the sealed &ldquo;tie iff contested&rdquo; to fail, and fires when
 each of VI-33&rsquo;s errors is put back.</p>
-<p><img alt="Figure 28.1" src="figures/ch28_fig1.svg" /></p>
-<p><em>Figure 28.1. The function J(t) of the corrected Theorem 3 on the instance that refuted the sealed statement: weights (5, 3, 2, 1), value weights (10, 0.1, 0.1, 0.1), price 1, attention budget 2. J is convex and piecewise linear, and here it rises from t = 0, so the attention water level is 0. The sealed statement placed the level at one of the weights, marked on the curve, and J is larger at every one of them than its value 5.3 at 0. This is the blackout case the sealed statement missed.</em></p>
-<h2 id="the-discrete-twin-and-theorems-4-to-6">The discrete twin and Theorems 4 to 6</h2>
+<p>The net compares the closed form (28.17) and (28.18) with an exact linear program on
+601 instances; the worst relative difference in the value is $1.4\times10^{-15}$
+(<code>results/GO16-diagonal.json</code>). Its optimal levels fall as 394 at zero, 175 positive
+with something contested and 64 positive with nothing contested; the three counts sum
+to 633, more than 601, because an instance whose minimizers form an interval is
+counted once at each end that is zero or a weight. On the witness of NEG-17 it records the value
+$5.3$ and the slope $J'(0+)=0.817$ computed above.</p>
+<p>The audits did not re-register the corrected statement, and the ledger records each
+verifier as a fresh-context agent. The corrected Theorem 3 therefore stays where the
+status list at the head of the chapter puts it.</p>
+<h2 id="the-discrete-twin">The discrete twin</h2>
 <p><strong>The measured twin</strong> is <code>[predicted]</code> (ledger row GO-16, registration 091, 4/4 at
-the governed seed 20260822). Each of $n$ spots holds a private bit; the encoder plays
-a randomized policy $(q_0,q_1)$ per spot, pays $s_i^2\Pr[A_i\ne X_i]$, and a reader
-watches $k$ of the $n$ spots. Four findings. The shielding frontier is the symmetric
+the governed seed 20260822). Each of $n$ spots holds a private bit, 0 or 1 with equal
+probability. The encoder plays a randomized policy $(q_0,q_1)$ per spot, where
+$q_0=\Pr[A=1\mid X=0]$ and $q_1=\Pr[A=1\mid X=1]$, pays $s_i^2\Pr[A_i\ne X_i]$, and a
+reader watches $k$ of the $n$ spots. A watched spot leaks $\mu_i\rho_i$, where
+$\rho_i$ is the <strong>resolved-variance ratio</strong>, the fraction of the bit&rsquo;s variance that
+the action resolves; it plays the part of the Gaussian revealed fraction. Four
+findings. The shielding frontier is the symmetric
 channel exactly, error $e(\rho)=(1-\sqrt\rho)/2$ at resolved-variance ratio $\rho$,
 which is convex: the linear cost of Theorem 1 is special to the Gaussian case. The
 tie survives, with pricing $\theta_i=s_i^2/(4\lambda\sqrt{\mu_i t^\ast})$. A fifth
@@ -290,30 +637,134 @@ class appears that the Gaussian game forbids, a spot partially balanced above th
 water level while the reader always watches it, at the value predicted by hand before
 the run. Deterministic policies give $\rho\in\{0,1\}$ only, so mixing is the discrete
 carrier of dither.</p>
+<p>The numbers behind the four findings are in
+<code>results/go16-discrete-twin-governed.json</code>.</p>
+<p><em>Frontier (gate P1).</em> At five interior ratios a constrained optimizer over all
+policies $(q_0,q_1)$ was compared with the symmetric channel:</p>
+<table>
+<thead>
+<tr>
+<th>$\rho$</th>
+<th>0.1</th>
+<th>0.3</th>
+<th>0.5</th>
+<th>0.7</th>
+<th>0.9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>least error found</td>
+<td>0.3419</td>
+<td>0.2261</td>
+<td>0.1464</td>
+<td>0.0817</td>
+<td>0.0257</td>
+</tr>
+<tr>
+<td>$(1-\sqrt\rho)/2$</td>
+<td>0.3419</td>
+<td>0.2261</td>
+<td>0.1464</td>
+<td>0.0817</td>
+<td>0.0257</td>
+</tr>
+</tbody>
+</table>
+<p>No asymmetric policy beat the symmetric one at any of the five (field
+<code>asym_beats_sym_count</code>, 0). The largest distance between the frontier and the straight
+line $(1-\rho)/2$ through the same end points is $0.125$, which is the value of
+$(\sqrt\rho-\rho)/2$ at $\rho=\tfrac14$. The four deterministic policies give
+$\rho=0,1,1,0$.</p>
+<p><em>Tie (gate P2).</em> The six-coordinate instance of Worked example 3, transplanted to
+bits, has water level $t^\ast=0.36754$ and value $J=2.3649$. Five of the six spots
+offer exactly $t^\ast$ (spread $0.0$) with attentions
+$\theta=(0.103,\ 0.782,\ 0.123,\ 0.825,\ 0.167,\ 0)$, which sum to 2 within
+$4\times10^{-16}$; the sixth is submerged. The first entry is the pricing formula by
+hand: $0.5/(4\sqrt{4\times0.36754})=0.5/4.850=0.103$. An independent grid solver
+gives $J=2.3638$, a difference of $1.1\times10^{-3}$ that the registration declares as
+that solver&rsquo;s half-bin bias. No spot is conceded: spot 2, which the Gaussian game
+concedes, is shielded here to $\rho_2=0.147$. The paper&rsquo;s reason is that the first
+unit of shielding is cheaper on the binary frontier, whose slope at full revelation
+is $s^2/4$ against the Gaussian $s^2$.</p>
+<p><em>Mixing (gate P4).</em> Every shielded spot at the two optima plays a strictly randomized
+policy; for example spot 1 of the six-spot instance plays $q_0=0.32$, $q_1=0.63$ at
+$\rho=0.092$.</p>
+<p><strong>Worked example 4: the fifth class (gate P3).</strong> This instance was derived by hand
+before any run, and the registration records that the prediction was never moved. It
+can be redone with the best-response rule of Theorem 4 below, (28.25). Take
+$\mu=(4,1,0.5)$, $s^2=(12,5,1)$, $\lambda=1$, $k=1$. Suppose the reader always
+watches spot 1, $\theta=(1,0,0)$. Spot 1&rsquo;s best response is
+$\sqrt{\rho_1}=\min(1,\,s_1^2/(4\lambda\theta_1\mu_1))=12/16=0.75$, so
+$\rho_1=0.5625$ and it offers $g_1=4\times0.5625=2.25$. Its cost is
+$s_1^2(1-\sqrt{\rho_1})/2=12\times0.25/2=1.5$. Spots 2 and 3 are unwatched and fully
+revealed at no cost, offering $1$ and $0.5$. The reader&rsquo;s best single spot is indeed
+spot 1, since $2.25\gt1$, so the pair is a saddle, and $J=1.5+2.25=3.75$. Spot 1 is
+partly shielded, always watched, and $1.25$ above the next leak, with no tie. In the
+Gaussian game the same spot has $\lambda\mu_1=4\lt12$ and is conceded at $\rho_1=1$:
+the two linear pieces of the Gaussian cost leave no interior balance, and the convex
+binary cost does. The governed run records $\rho_1=0.5625$, $J=3.75$ and the gap
+$1.25$, with the grid solver at $3.749$.</p>
+<p><img alt="Figure 28.5" src="figures/ch28_fig5.svg" /></p>
+<p><em>Figure 28.5. The cost of shielding one binary spot, as an error probability against the resolved-variance ratio rho. The curve is the frontier (1 - sqrt(rho))/2 of the symmetric channel, (28.24). The five points are the least errors found by the optimizer in the governed run of registration 091, which lie on the curve. The dashed straight line (1 - rho)/2 joins the same end points and has the shape of the Gaussian cost of Theorem 1; the frontier lies below it by at most 0.125, at rho = 1/4. The marked point at rho = 0.5625 is spot 1 of Worked example 4.</em></p>
+<h2 id="theorems-4-to-6">Theorems 4 to 6</h2>
 <p><strong>Theorems 4 to 6</strong> were added in version 0.5 of the paper. No registration governs
 them, their harness (<code>experiments/go16_theory_extensions.py</code>) is not in continuous
 integration, and they sit under the campaign&rsquo;s <code>[exploratory]</code>. They were first
 audited on 2026-11-20 (VI-31), which found the core holding and the following.</p>
-<p><em>Theorem 4 (binary water level).</em> The ratio has the closed form
-$\rho=(q_1-q_0)^2/\big((q_0+q_1)(2-q_0-q_1)\big)$, and every policy satisfies
-$\mathrm{err}\ge(1-\sqrt\rho)/2$. As first written, the equality clause (&ldquo;exactly on
+<p><em>Theorem 4 (binary water level).</em> The ratio has the closed form</p>
+<p>$$ \rho(q_0,q_1)=\frac{(q_1-q_0)^2}{(q_0+q_1)\,(2-q_0-q_1)}, \tag{28.23} $$</p>
+<p>with $\rho=0$ at the two constant channels, and every policy satisfies</p>
+<p>$$ \mathrm{err}=\Pr[A\ne X]\ \ge\ \frac{1-\sqrt\rho}{2}. \tag{28.24} $$</p>
+<p>The proof is short. Put $u=q_0+q_1$ and $v=q_1-q_0$. The error is
+$\tfrac12(q_0+1-q_1)=(1-v)/2$, and (28.23) reads $v^2=\rho\,u(2-u)$. Since
+$u(2-u)\le1$, $v\le\lvert v\rvert\le\sqrt\rho$, which is (28.24). Equality needs
+$v=\sqrt\rho$, that is $v\ge0$ and either $u=1$ or $v=0$. As first written, the
+equality clause (&ldquo;exactly on
 the symmetric family $q_0+q_1=1$&rdquo;) was false in both directions; the corrected clause
-is equality if and only if $q_1\ge q_0$ and ($q_0+q_1=1$ or $q_0=q_1$). The five
+is equality if and only if $q_1\ge q_0$ and ($q_0+q_1=1$ or $q_0=q_1$). The paper&rsquo;s
+counterexamples are the policy $(0.8,0.2)$, which is symmetric and misses the bound
+(it has $v=-0.6$, error $0.8$ and $\rho=0.36$, where the bound is $0.2$), and
+$(0.3,0.3)$, which is not symmetric and attains it ($\rho=0$, error $0.5$). The
+frontier cost $c(\rho)=s^2(1-\sqrt\rho)/2$ is convex. Against attention $\theta_i$,
+spot $i$ minimizes $s_i^2(1-x)/2+\lambda\theta_i\mu_ix^2$ over $x=\sqrt{\rho_i}$, and
+completing the square gives the best response</p>
+<p>$$ \sqrt{\rho_i}=\min\Big(1,\ \frac{s_i^2}{4\lambda\theta_i\mu_i}\Big). \tag{28.25} $$</p>
+<p>On a tied spot $\mu_i\rho_i=t^\ast$, and (28.25) solved for $\theta_i$ is the pricing
+$\theta_i=s_i^2/(4\lambda\sqrt{\mu_it^\ast})$ of the measured twin. The five
 classes are those measured by 091; the theorem asserts them and does not derive them
-in general (VI-31, gap). Any two coordinates with fractional attention carry equal
-leak, by a reader-side exchange argument that does not depend on the alphabet.</p>
+in general (VI-31, gap). The paper adds that the binary water level need not be
+unique: in Worked example 4 any $t$ in $[1,2.25]$ is optimal. Any two coordinates
+with fractional attention carry equal
+leak, by a reader-side exchange argument that does not depend on the alphabet: an
+optimal attention cannot be below 1 on a leakier coordinate while positive on a less
+leaky one. Because $k$ is an integer, a single fractional coordinate is impossible, so
+fractional attention forces a tie between at least two.</p>
 <p><em>Theorem 5 (commuting scope).</em> If $\Sigma_S$ and $M$ commute, the corrected Theorem 3
-holds in the joint eigenbasis, under its hypotheses and Theorem 1(ii)&rsquo;s. No governed
-or netted check covers it as corrected, and the blackout regime has no rotated test
-at all.</p>
+holds in the joint eigenbasis, under its hypotheses and Theorem 1(ii)&rsquo;s. The argument
+is the sign-averaging step of Theorem 3 carried out in that basis. No governed
+or netted check covers it as corrected, and the blackout case has no rotated test
+at all. The one rotated check that exists (gate S1 of the extensions harness, at a
+positive level) measures a fractional mass of $0.6896$ against the closed form&rsquo;s
+$0.6944$ (<code>results/go16-theory-extensions.json</code>).</p>
 <p><em>Theorem 6 (commitment with fixed instruments).</em> For $k=1$ at commuting scope, a
 reader who commits in advance to one glance along eigendirection $i$ with probability
 $\theta_i^\ast$ holds the encoder to the saddle value against all policies: no
-commitment gap. The paper&rsquo;s version 0.5 stated this for all $k$. VI-31 found that for
+commitment gap. The proof idea: against glances along the axes the encoder&rsquo;s
+objective separates across the rows of the record; within a row, signal about other
+coordinates can be replaced by dither of the same variance without changing the cost
+or the variance read, and without raising what the glance resolves; each row then
+reduces to the scalar problem (28.12), and summing the rows and using the saddle
+property gives the bound. The paper&rsquo;s version 0.5 stated this for all $k$. VI-31
+found that for
 $k\ge2$ the proof covers only an additive surrogate in which glances are read
 separately, not the game in which $k$ directions are read jointly. Against the
 six-coordinate saddle policy, two non-axis glances yield $4.88$ against a top-two
-value of $3.50$. No-gap results of this kind are minimax folklore (Conitzer) with a
+value of $3.50$. The extensions harness also searches for an encoder policy that
+does better than the saddle value against the committed mixture and finds none: the
+best it reaches is $1.749999999999$ against $\tfrac74$ in Worked example 2 at $k=1$.
+A search of that kind can fail to find a counterexample; it cannot certify the bound.
+No-gap results of this kind are minimax folklore (Conitzer) with a
 published Gaussian instance (arXiv:2005.05743).</p>
 <h2 id="machine-checking">Machine checking</h2>
 <p><code>lean/README.md</code> lists what is checked in Lean. For Theorem 1: the shrink-and-dither
@@ -327,6 +778,15 @@ and Theorem 6&rsquo;s assembly. Theorem 3 is therefore not machine-checked as a 
 sealed or corrected. The row counts six lemmas plus eleven;
 the paper counts eight and twelve. The paper records the build (2026-08-21, zero
 <code>sorry</code>) as the drafting session&rsquo;s claim, not re-checked by VI-30 or VI-31.</p>
+<p>In this chapter&rsquo;s numbering, the checked steps are the two ring identities behind
+(28.9), the two inequalities of (28.11), the identity (28.12), the closed form
+(28.23), the bound (28.24) with attainment on the branch $q_0+q_1=1$, and the
+completion of squares behind (28.25). The README still describes the unformalized
+remainder as netted by the governed harnesses. The paper withdrew that description
+after VI-30 and VI-31, because gate V6 of registration 090 is circular and the solver
+of registration 091 builds the class rules in.</p>
+<p><img alt="Figure 28.6" src="figures/ch28_fig6.svg" /></p>
+<p><em>Figure 28.6. The standing of each part of ledger row GO-16, as the row&rsquo;s class cell and the audit rows give it. Theorems 1 and 2 and the measured discrete twin are predicted, under registrations 090 and 091. Theorem 3 as sealed in registration 090 is refuted (NEG-17). Theorem 3 as corrected is netted in continuous integration, ungoverned and not re-registered, and has no class. Theorems 4 to 6 have no registration and sit under the campaign&rsquo;s exploratory status, with Theorem 6 settled for one glance only. Schematic of the status list at the head of the chapter; it adds no claim.</em></p>
 <h2 id="what-is-still-open">What is still open</h2>
 <p>From the row (updated 2026-11-20) and the paper:</p>
 <ul>
@@ -336,12 +796,33 @@ the paper counts eight and twelve. The paper records the build (2026-08-21, zero
   is.</li>
 <li><strong>The general-scope converse (Conjecture 1).</strong> Open: whether a contested direction
   forces a fractional $W^\ast$ outside commuting scope, and which function of
-  $(\Sigma_S,M,\lambda,k)$ marks the boundary of the contested phase.</li>
+  $(\Sigma_S,M,\lambda,k)$ marks the boundary of the contested phase. The extensions
+  harness has one exploratory scan on this (gate S1, one seed, no registration): along
+  random perturbations of a commuting pair, the fractional mass of the optimal $K$
+  stays between $0.49$ and $0.77$ while the Frobenius norm of the commutator of
+  $\Sigma_S$ and $M$ is below about $2.2$, and is at most $0.022$ in the three runs at
+  the largest perturbation, whose commutator norms are $2.25$, $4.44$ and $4.62$.</li>
 <li><strong>The joint-subset converse for $k\ge2$.</strong> Open. A fresh-context search found no
   gap on two instances (VI-31); that is evidence, not proof.</li>
 <li><strong>Instruments that do not commute.</strong> Open.</li>
-<li><strong>The case $m&lt;n$</strong> of Theorem 1(ii), and a check of Theorem 5&rsquo;s blackout regime.
+<li><strong>The case $m\lt n$</strong> of Theorem 1(ii), and a check of Theorem 5&rsquo;s blackout case.
   Neither exists.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>The statement: <code>paper/go16-adversarial-observer.tex</code> (version 0.6), with
+  <code>paper/GO16-R-IND-5-NOTES.md</code> and <code>paper/GO16-NOVELTY-FLANK.md</code>.</li>
+<li>Ledger rows GO-16, NEG-17, VI-30, VI-31, VI-33 and VI-35 in <code>claims/LEDGER.md</code>, and
+  the audit records <code>claims/audits/VI-30-GO16-T1-3.md</code>, <code>VI-31-GO16-T4-6.md</code>,
+  <code>VI-33-GO16-corrections.md</code> and <code>VI-35-GO16-confirming.md</code>.</li>
+<li>Registrations <code>prereg/GO-P-2026-090-go16-partition-tie.md</code> and
+  <code>prereg/GO-P-2026-091-go16-discrete-twin.md</code>; governed results
+  <code>results/go16-partition-verify-governed.json</code> and
+  <code>results/go16-discrete-twin-governed.json</code>.</li>
+<li>The ungoverned net and harness: <code>experiments/verify_go16_diagonal.py</code> with
+  <code>results/GO16-diagonal.json</code>; <code>experiments/go16_theory_extensions.py</code> with
+  <code>results/go16-theory-extensions.json</code>.</li>
+<li>Machine checking: <code>lean/README.md</code>.</li>
 </ul>
       </div>
 
