@@ -72,7 +72,9 @@ On the date above the parts of the book stand as follows.
 - **Part IX, beyond one consumer (Chapters 24 to 29).** Drafted by the assistant on
   2026-11-25 from the ledger rows and the program's papers, one chapter per ledger
   group, with each claim at its row's class, and read by the author (the author's
-  statement, 2026-11-28). The reset and the complementarity tax
+  statement, 2026-11-28). On 2026-12-02 the assistant deepened the six chapters in place: each theorem is now a numbered
+  equation with its proof idea, each chapter has worked examples and five or six figures, and no
+  claim's class was changed. The reset and the complementarity tax
   (GO-7 to GO-11) are `[replicated]`. The dynamic tax (GO-13) is `[demonstrated]`.
   Access width and causal erasure (GO-12 and GO-14) are `[predicted]`, and a
   measurement on a production serving stack (registration 077) passed one of its two
@@ -277,5 +279,6 @@ weight alone.
 - E. Skeptic's Appendix: Objections, Alternatives, and FAQ
 - F. Mathematical Ledger: Status of Formal Claims
 - G. A Hub-Mechanism Catalog: One Scalar, Many Observer-Induced Geometries
+- H. The Campaign Record: Every Track, Experiment and Seal of the Observation-Theory Campaigns
 
 *Bibliography · Table of Figures · Index*
