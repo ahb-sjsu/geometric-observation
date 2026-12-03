@@ -154,9 +154,11 @@ a witness exists, which — per the table — is nearly everywhere it matters.</
 allocation theory.</p>
 <p><strong>It is consumer-relative.</strong> FC is a property of $P_C$, not of the certificate in the
 abstract. On a <em>single</em> ZooKeeper follower at a <em>single</em> instant, a client reading a
-hot footprint is 99% stale while a client reading a cold footprint on the same
-replica is 1% stale — a $99\times$ difference produced entirely by <em>what the consumer
-reads</em> [replicated]. There is no single &ldquo;the replica is fresh enough&rdquo; that serves
+hot footprint is stale on 0.993 to 0.997 of its reads while a client reading a cold
+footprint on the same replica is stale on 0.011 to 0.012, a factor of 81 to 90 across
+the three graded seeds, produced entirely by <em>what the consumer reads</em> (sealed
+registration XPROTO-ZK, graded PASS, <code>[demonstrated]</code>; Chapter 20 gives the figures, and
+the rounded shakedown values of 99% and 1% gave the &ldquo;$99	imes$&rdquo; of earlier drafts). There is no single &ldquo;the replica is fresh enough&rdquo; that serves
 both; the aggregate lag bound is the $P_C = I$ error again, wearing a clock.</p>
 <p><strong>It answers a $\operatorname{tr}(P_C\Sigma)$ question.</strong> Where allocation reads
 $\operatorname{tr}(P_C\Sigma_\delta)$ as the distortion a code inflicts, freshness
