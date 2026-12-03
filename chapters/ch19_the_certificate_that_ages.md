@@ -95,9 +95,11 @@ allocation theory.
 
 **It is consumer-relative.** FC is a property of $P_C$, not of the certificate in the
 abstract. On a *single* ZooKeeper follower at a *single* instant, a client reading a
-hot footprint is 99% stale while a client reading a cold footprint on the same
-replica is 1% stale — a $99\times$ difference produced entirely by *what the consumer
-reads* [replicated]. There is no single "the replica is fresh enough" that serves
+hot footprint is stale on 0.993 to 0.997 of its reads while a client reading a cold
+footprint on the same replica is stale on 0.011 to 0.012, a factor of 81 to 90 across
+the three graded seeds, produced entirely by *what the consumer reads* (sealed
+registration XPROTO-ZK, graded PASS, `[demonstrated]`; Chapter 20 gives the figures, and
+the rounded shakedown values of 99% and 1% gave the "$99	imes$" of earlier drafts). There is no single "the replica is fresh enough" that serves
 both; the aggregate lag bound is the $P_C = I$ error again, wearing a clock.
 
 **It answers a $\operatorname{tr}(P_C\Sigma)$ question.** Where allocation reads

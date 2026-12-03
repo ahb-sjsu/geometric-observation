@@ -49,10 +49,10 @@ Chapters below are marked **[A]** (draftable now) or **[B]** (gated).
 | `ch17_open_problems_and_the_keystone_theorem.md` | 17 — Open Problems & the Keystone Theorem | B | ✅ drafted |
 | `ch18_the_principle.md` | 18 — The Principle | B | ✅ drafted |
 | `ch19_the_certificate_that_ages.md` | 19 — The Certificate That Ages | A | ✅ drafted (sample) |
-| `ch20_the_false_clear_rate.md` | 20 — The False-Clear Rate | A | 🟡 stub |
-| `ch21_the_refresh_floor.md` | 21 — The Refresh Floor | A | 🟡 stub |
-| `ch22_the_freshness_sweep.md` | 22 — The Freshness Sweep | A | 🟡 stub |
-| `ch23_the_governor.md` | 23 — The Governor | A | 🟡 stub |
+| `ch20_the_false_clear_rate.md` | 20 — The False-Clear Rate | A | 🟢 drafted by the assistant, 2026-12-02 |
+| `ch21_the_refresh_floor.md` | 21 — The Refresh Floor | A | 🟢 drafted by the assistant, 2026-12-02 |
+| `ch22_the_freshness_sweep.md` | 22 — The Freshness Sweep | A | 🟢 drafted by the assistant, 2026-12-02 |
+| `ch23_the_governor.md` | 23 — The Governor | A | 🟢 drafted by the assistant, 2026-12-02 |
 
 **Part [new] — RELIABILITY: The Witnessed Certificate (Ch. 19–23).** Folds the
 freshness / witnessed-certificate program (`observation-theory-campaigns`: 20 cells,
@@ -83,7 +83,7 @@ papers, one chapter per ledger group, each claim at its row's class. Read by the
 | `appendix_f_mathematical_ledger.md` | F — Mathematical Ledger | A | ✅ drafted |
 | `appendix_g_hub_mechanism_catalog.md` | G — Hub-Mechanism Catalog | A | ✅ drafted |
 
-**Full draft complete** (front matter + preface + 29 chapters, of which 20–23 are stubs, +
+**Full draft complete** (front matter + preface + 29 chapters, with 20–23 written out from the campaign records on 2026-12-02, +
 7 appendices, A–G). Next:
 optional `.build/` pipeline (pandoc→HTML, shared Geometric-Series template) to serve
 this volume at the same look as the other volumes; figure insertion; a final

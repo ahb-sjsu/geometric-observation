@@ -60,10 +60,15 @@ On the date above the parts of the book stand as follows.
   `[proved]`, and its ledger row says which. The legibility theorems of Paper I
   (Chapter 9) have no ledger row yet and are marked "proved in Paper I; not yet a
   ledger row".
-- **Part VIII, reliability (Chapters 19 to 23).** Chapter 19 is drafted and Chapters 20
-  to 23 are outlines. Their classes rest on the sealed tracks of the
-  `observation-theory-campaigns` repository, and this volume's ledger has no rows for
-  them yet.
+- **Part VIII, reliability (Chapters 19 to 23).** Chapters 20 to 23 were outlines until
+  2026-12-02, when the assistant wrote them out from the sealed tracks of the
+  `observation-theory-campaigns` repository and the routing audits of its sibling
+  repository. A sealed registration graded PASS is carried as `[demonstrated]` with its
+  substrate named (real system, laboratory or simulator), a failed bar as `[refuted]`, and
+  an unsealed run as `[exploratory]`. Several statements of the earlier outlines did not
+  survive the graded files and are reported as such: the ordering of routing protocols by
+  opacity, the proportional refresh-floor fit, and the learned-feedback dissociation. This
+  volume's ledger has no rows for the Part yet.
 - **Part IX, beyond one consumer (Chapters 24 to 29).** Drafted by the assistant on
   2026-11-25 from the ledger rows and the program's papers, one chapter per ledger
   group, with each claim at its row's class, and read by the author (the author's
@@ -251,10 +256,10 @@ weight alone.
 
 **Part VIII — Reliability: The Witnessed Certificate**
 19. The Certificate That Ages
-20. The False-Clear Rate (outline)
-21. The Refresh Floor (outline)
-22. The Freshness Sweep (outline)
-23. The Governor (outline)
+20. The False-Clear Rate
+21. The Refresh Floor
+22. The Freshness Sweep
+23. The Governor
 
 **Part IX — Beyond One Consumer**
 24. The Holder: Rate, Leakage, and Distortion
