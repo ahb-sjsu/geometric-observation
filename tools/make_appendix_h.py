@@ -11,9 +11,12 @@ with the chapters of this book that cite it. Class labels are the campaign's own
 
 Only pictographic track icons are removed (the README says the letter codes always accompany
 them), repository-relative links are made absolute, and dollar signs are escaped so the book's
-math renderer leaves them alone. Rerun after the campaign repository changes, then run
-`python tools/make_figures.py figs_apph` to put Figure H.1 back; the appendix records the commit
-it was generated from.
+math renderer leaves them alone. The tracks and the status ledger are laid out as cards, one per
+track and one per experiment, with the ledger grouped by track. A card's colour is the class
+label in its row, in the palette of the book's figures (CLASS_COLOUR, which Figure H.1 also
+uses); the colour is presentation only and adds nothing to the row. Rerun after the campaign
+repository changes, then run `python tools/make_figures.py figs_apph` to put Figure H.1 back;
+the appendix records the commit it was generated from.
 """
 
 import argparse
@@ -23,6 +26,10 @@ import json
 import os
 import re
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from svgfig import BORDER, INK2, INK3, SERIES, SURFACE  # noqa: E402  the palette of the book's figures
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "chapters", "appendix_h_campaign_record.md")
@@ -33,12 +40,27 @@ URL = "https://github.com/ahb-sjsu/observation-theory-campaigns"
 ICON = re.compile("[\U0001F000-\U0001FAFF☀-⛿✀-✄⭐️‍]")
 KEEP = {"⚖"}  # scales: "sealed verdict" rows
 
+# The colour of each class label. Figure H.1 (tools/figs_apph.py) imports these, so the bars of
+# the figure and the cards of the ledger cannot drift apart.
+CLASS_COLOUR = {"demonstrated-in-model": SERIES[0], "refuted": SERIES[3], "proved": SERIES[4],
+                "replicated": SERIES[4], "predicted": SERIES[2], "exploratory": SERIES[5]}
+OTHER_COLOUR = INK3  # a sealed verdict without a label, or a status in words
+VERDICT_COLOUR = {"PASS": SERIES[0], "FAIL": SERIES[3]}
+
+# A class label as the README writes it: in backticks, or (one row) with escaped brackets.
+LABEL = re.compile(r"`\[([a-z\- ]+)\]`|\\\[([a-z\- ]+)\]\\")
+
 
 def clean(s: str) -> str:
     s = "".join(ch for ch in s if ch in KEEP or not ICON.fullmatch(ch))
     s = re.sub(r"\]\((?!https?:)([^)]+)\)", lambda m: f"]({URL}/blob/master/{m.group(1)})", s)
     s = s.replace("$", "\\$")
     return re.sub(r"  +", " ", s).replace("| **", "| **").strip()
+
+
+def split_row(line: str) -> list:
+    """The cells of a markdown table row. An escaped pipe (\\|) stays inside its cell."""
+    return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
 
 
 def table_after(lines, start):
@@ -50,7 +72,7 @@ def table_after(lines, start):
     while i < len(lines) and lines[i].startswith("|"):
         rows.append(lines[i])
         i += 1
-    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    cells = [split_row(r) for r in rows]
     return cells[0], [c for c in cells[2:]]
 
 
@@ -72,6 +94,66 @@ def cited_in(reg_id: str, chapters: dict) -> str:
     return ", ".join(hits) if hits else "not cited"
 
 
+# ---- presentation: badges and cards (inline HTML and attr_list, both kept by the book's build)
+
+def rgba(colour: str, alpha: float) -> str:
+    r, g, b = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+def badge(text: str, colour: str, small: bool = False) -> str:
+    size = ".72em" if small else ".8em"
+    return (f'<span style="background:{colour};color:{SURFACE};border-radius:999px;padding:.08em .6em;'
+            f'font-family:Inter,sans-serif;font-weight:600;font-size:{size};white-space:nowrap">{text}</span>')
+
+
+def card(lines: list, colour: str, tint: float = 0.07) -> list:
+    """One paragraph, its lines joined by line breaks, with a coloured rule down its left side."""
+    style = (f"border-left:4px solid {colour};background:{rgba(colour, tint)};padding:.6em 1em;"
+             "margin:.7em 0;border-radius:0 6px 6px 0")
+    return ["<br>\n".join(lines), f'{{: style="{style}" }}', ""]
+
+
+def label_of(class_cell: str) -> str:
+    """The row's class for counting and colour: its first label, else one of two unlabelled kinds."""
+    m = LABEL.search(class_cell)
+    if m:
+        return m.group(1) or m.group(2)
+    if "sealed verdict" in class_cell:
+        return "sealed verdict, no class label"
+    return "no class label (status in words)"
+
+
+def colour_of(label: str) -> str:
+    return CLASS_COLOUR.get(label, OTHER_COLOUR)
+
+
+def badged(class_cell: str) -> str:
+    """The Class cell with each label drawn as a badge in its colour; the words are unchanged."""
+    def one(m):
+        name = m.group(1) or m.group(2)
+        return badge(f"[{name}]", colour_of(name))
+    return LABEL.sub(one, class_cell)
+
+
+def count_badges(counter: collections.Counter) -> str:
+    parts = []
+    for name, n in sorted(counter.items(), key=lambda kv: -kv[1]):
+        text = f"[{name}] {n}" if name in CLASS_COLOUR else f"{name}: {n}"
+        parts.append(badge(text, colour_of(name), small=True))
+    return " ".join(parts)
+
+
+def icon_key(cell: str) -> str:
+    """The pictographic prefix of a raw README cell, which names the track."""
+    head = cell.split(" ", 1)[0]
+    return head.replace("️", "") if ICON.match(head) else ""
+
+
+def anchor(code: str) -> str:
+    return "ledger-" + re.sub(r"[^a-z0-9]+", "-", code.lower()).strip("-")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaigns", default=os.path.join(os.path.dirname(ROOT), "observation-theory-campaigns"))
@@ -91,33 +173,41 @@ def main():
     # ---- tracks
     t0, t1 = section(readme, "## The thirty tracks")
     groups = []
+    track_of_icon = {}  # icon -> track code
+    track_order = []    # track codes in the order of the track tables
     for k in range(t0, t1):
         if readme[k].startswith("### "):
             head, rows = table_after(readme, k)
             groups.append((clean(readme[k][4:]), head, rows))
+            for r in rows:
+                code = clean(r[0])
+                track_order.append(code)
+                if icon_key(r[0]):
+                    track_of_icon[icon_key(r[0])] = code
     n_tracks = sum(len(g[2]) for g in groups)
+    track_name = {clean(r[0]): clean(r[1]) for _, _, rows in groups for r in rows}
 
     # ---- status ledger
     s0, s1 = section(readme, "## Status ledger")
     head, rows = table_after(readme, s0)
     assert head[:3] == ["Experiment", "Class", "Evidence"], head
     classes = collections.Counter()
-    sealed_verdicts = 0
+    ledger = collections.OrderedDict()  # track code -> rows
     for r in rows:
-        tags = re.findall(r"`\[([a-z\- ]+)\]`", r[1])
-        if tags:
-            classes[tags[0]] += 1
-        elif "sealed verdict" in r[1]:
-            sealed_verdicts += 1
-            classes["sealed verdict, no class label"] += 1
-        else:
-            classes["no class label (status in words)"] += 1
+        classes[label_of(r[1])] += 1
+        code = track_of_icon.get(icon_key(r[0]))
+        if code is None:
+            m = re.search(r"\*\*([A-Z]+)", r[0])
+            code = m.group(1) if m else "other"
+        ledger.setdefault(code, []).append(r)
+    ledger_order = [c for c in track_order if c in ledger] + [c for c in ledger if c not in track_order]
+    track_classes = {c: collections.Counter(label_of(r[1]) for r in ledger[c]) for c in ledger}
 
     # ---- seals
     seal_rows = []
     for line in seals:
         if line.startswith("| ") and not line.startswith("| Registration ID") and not line.startswith("|---"):
-            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            c = split_row(line)
             seal_rows.append((c[0], c[1], c[2], c[4]))  # id, file, commit, date (hash omitted)
     graded = {}
     for p in glob.glob(os.path.join(C, "analysis", "*", "*-graded.json")):
@@ -132,7 +222,8 @@ def main():
     w("")
     w(f"*Generated by `tools/make_appendix_h.py` from the public repository "
       f"[`observation-theory-campaigns`]({URL}) at commit `{commit[0]}` of {commit[1]}. It is a transcription: the rows below are "
-      "the campaign's own, copied without rewording. Only the pictographic track icons are removed.*")
+      "the campaign's own, copied without rewording. Only the pictographic track icons are removed, and the rows are "
+      "laid out as cards coloured by their class label.*")
     w("")
     w("The chapters of this book cite the campaign's results where an argument needs them, a few at a time. This "
       "appendix lists the whole record in one place: every track, every experiment with the class its own "
@@ -166,18 +257,45 @@ def main():
     w("")
     w("## H.2 The tracks")
     w("")
+    w("One card per track: its letter code and short name, the experiments it has in the status ledger counted "
+      "by class label (the link goes to them in H.3), the question it asks in one line, and its status in the "
+      "campaign's words.")
+    w("")
     for title, head, grows in groups:
         w(f"### {title}")
         w("")
-        L.extend(md_table([clean(h) for h in head], [[clean(c) for c in r] for r in grows]))
-        w("")
+        for r in grows:
+            code = clean(r[0])
+            if code in ledger:
+                n = len(ledger[code])
+                ref = f"[{n} {'row' if n == 1 else 'rows'} in the ledger](#{anchor(code)}) {count_badges(track_classes[code])}"
+            else:
+                ref = f'<span style="color:{INK3}">no rows in the status ledger</span>'
+            L.extend(card([f"**{code}** {clean(r[1])} · {ref}",
+                           f'<span style="color:{INK2};font-style:italic">{clean(r[2])}</span>',
+                           clean(r[3])], BORDER, tint=0.25))
     w("## H.3 The status ledger, one row per experiment")
     w("")
     w("Copied from the campaign README's section of the same name. A seal or registration identifier in a row "
       "means the row is governed by a document in the seal ledger (H.5).")
     w("")
-    L.extend(md_table(["Experiment", "Class", "Evidence"], [[clean(c) for c in r[:3]] for r in rows]))
+    legend = " ".join(badge(f"[{k}]", v) for k, v in CLASS_COLOUR.items() if k != "replicated")
+    w("Each experiment is a card, and the cards are grouped by track in the order of H.2. The colour of a card's "
+      "left edge and of its badge is the class label in its row, in the colours of Figure H.1: " + legend + ", with "
+      f"`[replicated]` sharing the colour of `[proved]`. A {badge('grey', OTHER_COLOUR)} edge marks a sealed verdict "
+      "without a label or a status written in words. The ✅, ✖, ❌ and ⚖ marks are the campaign's own.")
     w("")
+    w("Tracks: " + " · ".join(f"[{c}](#{anchor(c)})" for c in ledger_order))
+    w("")
+    for code in ledger_order:
+        name = track_name.get(code, "not one of the tracks in H.2")
+        w(f"### {code}, {name} {{: #{anchor(code)} }}")
+        w("")
+        n = len(ledger[code])
+        w(f"{n} {'row' if n == 1 else 'rows'}: {count_badges(track_classes[code])}")
+        w("")
+        for r in ledger[code]:
+            L.extend(card([clean(r[0]), badged(clean(r[1])), clean(r[2])], colour_of(label_of(r[1]))))
     w("## H.4 The sealed freshness registrations and their verdicts")
     w("")
     w("These are the registrations Part VIII rests on (Chapters 19 to 23). The verdict and seal date are read from "
@@ -186,7 +304,8 @@ def main():
     frows = []
     for name in sorted(graded, key=lambda n: (graded[n][1], n)):
         v, sealed, path = graded[name]
-        frows.append([name, sealed, f"**{v}**", f"[`{path}`]({URL}/blob/master/{path})", cited_in(name, chapters)])
+        frows.append([name, sealed, badge(v, VERDICT_COLOUR.get(v, OTHER_COLOUR)),
+                      f"[`{path}`]({URL}/blob/master/{path})", cited_in(name, chapters)])
     L.extend(md_table(["Registration", "Sealed", "Verdict", "Graded file", "Cited in"], frows))
     w("")
     w("A PASS is a pass of the registration's own bars on its own substrate, which the graded file names. "
@@ -207,13 +326,14 @@ def main():
     w("")
     w("To check a number in Chapters 19 to 23 or 29, find its registration in H.4 or H.5, open the graded or "
       "result file in the campaign repository, and read the field the chapter's Sources section names. To see "
-      "what the programme has lost, read the `[refuted]` rows and the sealed verdicts in H.3. To regenerate the "
+      "what the programme has lost, read the `[refuted]` cards and the sealed verdicts in H.3. To regenerate the "
       "appendix after the campaign changes, run `python tools/make_appendix_h.py` and compare the diff.")
     w("")
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
     print("tracks", n_tracks, "| experiment rows", len(rows), "| seals", len(seal_rows), "| graded", len(graded),
           "| classes", dict(classes), "| verdicts", dict(vc))
+    print("ledger groups", [(c, len(ledger[c])) for c in ledger_order])
     print("wrote", OUT, sum(len(x.split()) for x in L), "words")
 
 
