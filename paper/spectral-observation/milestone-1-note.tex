@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Spectral Geometry of Heterogeneous Observers\\[2pt]
+\large Milestone 1: the network reduction, the shared-block price,\\
+and the classical cut bound}
+\author{Andrew H. Bond}
+\date{19 December 2026 \quad (working note, version 0.1)}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} This note carries out the first milestone of the
+research program (version 0.1, 19 December 2026): state T1, prove the
+reduction, derive T2, and compare the calibration example with cut bounds.
+The outcome is that T1 and T2 are infrastructure, not new results: T1 is a
+short corollary of the imported theorem, and the T2 price is identical to a
+classical hyperplane-cut bound. Section~\ref{sec:xor} sets up the first case
+where the question is open. The imported statements were read from the
+preprint source \cite{oai} at commit \texttt{d8a83e9} (15 December 2026):
+introduction, the Hilbert-space section, and the statements of the prices
+section. The proofs and the Lean development were not read or checked.
+
+\section{Model}
+
+Let $X$ be uniform on $\F_q^n$. A source at site $s\in\R^d$ holds $X$.
+Consumer $i=1,\dots,k$ at site $z_i\in\R^d$ requires $Y_i=A_iX$ exactly,
+with $A_i$ of full row rank. For a set $R$ of consumers, $A_R$ is the stack
+of the $A_i$, $i\in R$. A network is a finite directed acyclic graph on
+sites in $\R^d$ that include $s$ and all $z_i$. A block code of length $N$
+is deterministic and zero-error with fixed-length messages: edge $e=(u,v)$
+carries a symbol from an alphabet of size $q^{m_e}$, a function of the
+messages entering $u$ (and of $X^N$ if $u=s$). The cost per source symbol is
+\[
+  C/N,\qquad C=\log_2 q\sum_e \ell_e m_e,\qquad \ell_e=\|u-v\|_2 ,
+\]
+and $C^*$ is the infimum of $C/N$ over networks, block lengths and codes.
+Relays may be placed anywhere. The observation tensor, over any coefficient
+field $K$, is
+\[
+  T=\sum_{x\in\F_q^n} e_x\otimes e_{A_1x}\otimes\cdots\otimes e_{A_kx},
+\]
+with the first leg at $s$ and leg $i$ at $z_i$.
+
+\section{What is imported}
+
+From \cite{oai} we use only the following. There is a compatible assignment
+of a price $H(T;x)\ge 0$ to every nonzero tensor with legs placed in a real
+Hilbert space such that, on any finite set $S$ of sites,
+$H=W(S)\log_2F_S$ for a spectral point $F_S$ (Theorem~1.1 there). Hence:
+(i) $H$ does not increase under a linear map applied at a site;
+(ii) $H$ is additive over tensor products;
+(iii) legs at one site may be grouped;
+(iv) $H(\Delta_S(q))=W(S)\log_2 q$, where $\Delta_S(q)$ shares one $q$-valued
+label among the sites of $S$ and $W(S)$ is the mean width of the convex hull
+of $S$, normalized so that a segment has its length.
+
+\begin{remark}[The price is not canonical]\label{rem:noncanon}
+The theorem asserts existence. The system on Hilbert space is obtained by a
+compactness limit, and the preprint notes that for a general tensor even
+congruent placements on a flat may a priori have different prices. Only
+items such as (iv), and what follows from (i)--(iii), are forced. A
+statement about ``the'' price of a tensor that is not a product of shared
+labels must therefore be read as a statement about every compatible system,
+or about the supremum over them.
+\end{remark}
+
+\section{T1: every code gives an upper bound on the price}
+
+\begin{lemma}[Network reduction]\label{lem:t1}
+For every compatible price system, $H(T;s,z_1,\dots,z_k)\le C^*$.
+\end{lemma}
+
+\begin{proof}
+Fix a network and a code of block length $N$. For each edge $e=(u,v)$ take
+the wire $\Delta_{\{u,v\}}(q^{m_e})$, of price $\ell_e m_e\log_2 q$ by (iv).
+By (ii) the product $G$ of all wires has price $C$. Process the vertices in
+topological order. At a vertex $v\ne s$, the code is a function $f_v$ from
+the tuple of incoming labels to the tuple of outgoing labels (and to the
+output $y_i$ if $v=z_i$). The map $e_{\mathrm{in}}\mapsto
+e_{f_v(\mathrm{in})}$ on basis vectors is linear on the grouped incoming
+legs at $v$; composed with the copying of each outgoing label onto the near
+end of its wire, it contracts the incoming wires with the outgoing ones. At
+$s$ the code is a function $g$ from $x\in\F_q^{nN}$ to the outgoing labels;
+apply to the grouped near ends the linear map
+$e_m\mapsto\sum_{x:\,g(x)=m}e_x$. Because the code is deterministic and the
+graph acyclic, every $x$ determines exactly one consistent assignment of
+labels, so the result is $\sum_x e_x\otimes\bigotimes_i e_{A_i^{(N)}x}$,
+which is $T^{\otimes N}$ after grouping. Each step is a linear map at one
+site, so by (i) and (iii) $H(T^{\otimes N})\le C$, and by (ii)
+$N\,H(T)\le C$.
+\end{proof}
+
+The preprint already uses this argument in words (a contraction of wires
+costs at most the sum of their prices; a graph tensor costs its edge lengths
+times $\log_2$ of the dimension). Lemma~\ref{lem:t1} is a corollary, not an
+original result. It does not cover randomized, variable-length or lossy
+codes.
+
+\section{The classical projected-cut bound}
+
+For a unit vector $\theta$ and threshold $t$ let $R(\theta,t)$ be the set of
+consumers on the side of the hyperplane $\{\langle\theta,x\rangle=t\}$ that
+does not contain $s$. Let $\kappa_d$ be the constant for which
+$\kappa_d\int_{S^{d-1}}|\langle\theta,v\rangle|\,d\sigma(\theta)=\|v\|$; in
+the plane, $\kappa_2\,d\sigma=\tfrac14\,d\alpha$ on $[0,2\pi)$.
+
+\begin{proposition}[Projected cuts]\label{prop:cut}
+\[
+  C^*\ \ge\ B_{\mathrm{cut}}:=\log_2 q\;\kappa_d\int_{S^{d-1}}\!\int_{\R}
+      \rk A_{R(\theta,t)}\;dt\,d\sigma(\theta).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a code. For almost every $(\theta,t)$ the hyperplane contains no site.
+Every vertex on the far side computes from messages that entered the far
+side, so $Y_R^N$, which takes $q^{N\rk A_R}$ values, is a function of the
+messages on edges crossing the hyperplane; thus $\sum_{e\text{ crossing}}
+m_e\ge N\rk A_{R(\theta,t)}$. The set of $t$ for which $e$ crosses has
+length $|\langle\theta,u-v\rangle|$. Integrate over $t$ and $\theta$ and use
+the definition of $\kappa_d$ to get $\sum_e\ell_em_e\ge
+N\kappa_d\iint\rk A_R$.
+\end{proof}
+
+This is the integral-geometric form of the cut-set bound; projection to one
+dimension is the method of \cite{xiahou}, and bit-distance cost is in
+\cite{grover}. It is prior art.
+
+\section{T2: shared blocks, and why the price is the cut bound}
+
+Let $X=(X_1,\dots,X_J)$ with $X_j\in\F_q^{r_j}$, and let consumer $i$ demand
+the blocks in $D_i$. Put $S_j=\{s\}\cup\{z_i: j\in D_i\}$.
+
+\begin{proposition}\label{prop:t2}
+For every compatible price system,
+\[
+  H(T)=\log_2 q\sum_j r_jW(S_j)=B_{\mathrm{cut}} .
+\]
+\end{proposition}
+
+\begin{proof}
+After grouping legs at each site, $T=\bigotimes_j\Delta_{S_j}(q^{r_j})$,
+so (ii)--(iv) give the first equality. For the second,
+$\rk A_R=\sum_j r_j\,[\,j\in D_i\text{ for some }i\in R\,]$, and since
+$s\in S_j$ lies on the near side, the bracket equals
+$[\text{the hyperplane splits }S_j]$. For fixed $\theta$ the thresholds
+that split $S_j$ form an interval whose length is the width of $S_j$ in
+direction $\theta$; integrating over $\theta$ gives $W(S_j)$.
+\end{proof}
+
+The preprint makes the same observation for a single shared label.
+Consequently, on shared-block demands no spectral price improves on the
+classical bound: hypothesis H2 of the program is false on this family.
+
+\begin{corollary}[Sandwich]
+$B_{\mathrm{cut}}=H(T)\le C^*\le\log_2 q\sum_j r_j\,\mathrm{SMT}(S_j)$, where
+$\mathrm{SMT}$ is the Euclidean Steiner minimal tree length.
+\end{corollary}
+
+The upper bound routes each block on its own tree. $C^*$ can lie strictly
+below it: in the pentagram example of space information flow, coding costs
+$4.5677$ per bit against a Steiner tree of $4.6400$ \cite{sif}.
+
+\paragraph{Calibration example.} $q=2$, independent bits $a,b$,
+$s=(0,0)$, $A=(1,0)$, $B=(0,1)$, $C=(3,0)$.
+
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+Pattern & Demands $(A,B,C)$ & $H(T)=B_{\mathrm{cut}}$ & Routing upper bound & $C^*$\\
+\midrule
+I & $(a,a,b)$ & $4+\tfrac{\sqrt2}{2}=4.7071$ &
+   $3+\tfrac{\sqrt6+\sqrt2}{2}=4.9319$ & in $[4.7071,\,4.9319]$\\
+II & $(a,b,a)$ & $4$ & $4$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In pattern I the Steiner tree on $\{s,A,B\}$ (legs $1,1$,
+hypotenuse $\sqrt2$, all angles below $120^\circ$) has squared length
+$(1+1+2)/2+2\sqrt3\cdot\tfrac12=2+\sqrt3$. Whether $C^*$ equals the routing
+value in pattern I depends on whether coding beats routing for three
+terminals in the plane; this was \emph{not} checked. If it does not, the
+price is strictly below the classical optimum there, by $0.2248$. The reason
+would be structural: by Lemma~\ref{lem:t1} the price is bounded by the cost
+of tensor networks, whose vertices may apply arbitrary linear maps and sums,
+a larger class than classical codes.
+
+\section{The first open case: the XOR triad}\label{sec:xor}
+
+Take $q=2$ and demands $a$, $b$, $a+b$ at $A=(-\tfrac12,-\tfrac{\sqrt3}{6})$,
+$B=(\tfrac12,-\tfrac{\sqrt3}{6})$, $C=(0,\tfrac{\sqrt3}{3})$ (unit
+equilateral triangle, centroid at the origin). Any two reads have rank 2 and
+all three have rank 2, so no independent-block decomposition exists.
+
+\paragraph{Source at the centroid.} The three projections sum to zero, so
+at most two consumers lie on one side and the rank cap never binds:
+$B_{\mathrm{cut}}=\sum_i\|z_i-s\|=\sqrt3$, attained by three wires. No gap.
+
+\paragraph{Source far below, $s=(0,-D)$.} For a direction at angle $\alpha$
+from the horizontal, oriented away from the source, the integrand of
+Proposition~\ref{prop:cut} is the sum of the two largest projected distances
+from $s$, namely $2D\sin\alpha+\tfrac12|\cos\alpha|+\tfrac{\sqrt3}{6}\sin
+\alpha$, up to directions within $O(1/D)$ of horizontal. Hence
+\[
+  B_{\mathrm{cut}}=2D+\tfrac12+\tfrac{\sqrt3}{6}+O(1/D)=2D+0.7887 .
+\]
+A scalar scheme: carry $(a,b)$ up a trunk to $P=(0,-\tfrac{\sqrt3}{3})$,
+then send $a$ to $A$, $b$ to $B$ and $a+b$ to $C$. Its cost is
+$2D+\tfrac{2\sqrt3}{3}=2D+1.1547$, and the variants with a separate tree for
+each bit meeting at a point $Q$ on the axis give the same value for every
+admissible $Q$. For any compatible price, restricting the leg at $A$ to a
+single functional leaves two wires $s$--$B$ and $s$--$C$, so
+\[
+  2D+\tfrac{\sqrt3}{6}+O(1/D)\ \le\ H(T)\ \le\ 2D+\tfrac{2\sqrt3}{3},
+\]
+that is, $H(T)-2D\in[0.2887,\,1.1547]$, an interval that contains the cut
+value $0.7887$. So here the cut bound and the best scheme found differ by
+$0.3660$, and the forced rules used so far do not place the price on either
+side of the cut bound.
+
+\paragraph{Registered questions.} (Q1) What is $C^*-2D$ for unrestricted
+block codes: is the cut bound attained by vector or time-shared coding, or
+is $2\sqrt3/3$ optimal? The baseline to beat is the exact linear program
+over all graph cuts, not hyperplane cuts alone. (Q2) Does some compatible
+price exceed $2D+0.7887$? A yes on Q2, with Q1 showing the classical bounds
+stop below it, is the T3 result. A proof that every compatible price is at
+most the projected-cut value on observation tensors is the negative result.
+(Q3) Is $H(T)\ge B_{\mathrm{cut}}$ for every observation tensor? This is
+not implied by the imported statements as read.
+
+\paragraph{Not established here.} Three-terminal coding versus routing;
+optimality of the scalar scheme; any spectral bound beyond the restriction
+above; the preprint's proofs.
+
+\begin{thebibliography}{9}
+\bibitem{oai} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of
+tensors}, preprint, 24 November 2026 edition, repository
+\texttt{github.com/openai/math}, read at commit \texttt{d8a83e95f278}.
+\bibitem{grover} P.~Grover, Information friction and its implications on
+minimum energy required for communication, \emph{IEEE Trans.\ Inf.\ Theory}
+61(2):895--907, 2015.
+\bibitem{xiahou} T.~Xiahou, Z.~Li, C.~Wu, J.~Huang, A geometric perspective
+to multiple-unicast network coding, \emph{IEEE Trans.\ Inf.\ Theory} 60(5),
+2014. (Known here from its abstract.)
+\bibitem{sif} J.~Uwitonze, J.~Huang, Y.~Ye, W.~Cheng, Z.~Li, Exact and
+heuristic algorithms for space information flow, \emph{PLoS ONE} 13(3),
+2018. (Source of the pentagram figures; known here from a summary.)
+\end{thebibliography}
+\end{document}
