@@ -80,3 +80,17 @@ triad was undecided (note, Section 6, question Q1).
 Floating-point LP (HiGHS through SciPy), not exact arithmetic. The lattice is square
 and the boxes are fixed, so a cheaper structure outside the box or off the lattice
 would be missed. Unrestricted relay placement is only approximated.
+
+## Amendment 2026-12-20: identifier corrected to GO-P-2026-093
+
+This registration took the identifier 092 without consulting
+`claims/REGISTRY-ACCOUNTING.md`, where 092 had been reserved on 2026-11-20 for the T1
+worked result and new registrations were directed to start at 093. Its identifier is
+GO-P-2026-093. The file is renamed accordingly. The sealed text above is not edited, so
+its title and `id:` line still read 092, and the instrument
+`experiments/spectral_observation/so_e1_lp.py` still names 092 in its first line (its
+hash is recorded above and the file is left unchanged). Two further steps of the
+registration procedure were skipped before sealing: no registry row was added, and no
+fresh-session reread of the draft was done. Found on 2026-12-20, after the governed run
+had finished and been scored; no prediction, bar or result is affected by the change of
+number. The outcome is in `experiments/SO-E1-coded-cost-lp-NOTES.md`.
