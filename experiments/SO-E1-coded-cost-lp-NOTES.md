@@ -1,6 +1,6 @@
 # SO-E1: classical coded cost of two placed demands by linear programming — outcome
 
-Registration: `prereg/GO-P-2026-092-so-e1-coded-cost-lp.md` (sealed, commit `d3cd5ac`,
+Registration: GO-P-2026-093, `prereg/GO-P-2026-093-so-e1-coded-cost-lp.md` (sealed, commit `d3cd5ac`,
 retrospective: partial — the coarsest level was run before sealing and is disclosed there).
 The sealed file is not edited; the outcome is recorded here.
 
@@ -44,10 +44,15 @@ stand: floating-point LP, a square lattice, fixed boxes. That the program value 
 exact coded cost of the XOR triad rests on a proof sketch (note, Proposition "exact") that
 has not been independently reviewed.
 
-## Open process fault
+## Process fault, and its correction
 
-The identifier 092 was already reserved in `claims/REGISTRY-ACCOUNTING.md` for the T1
-worked result (reserved 2026-11-20), and this registration took it without consulting
-that file. No registry row was added for SO-E1, and no fresh-session reread was done
-before sealing (AGENTS.md section 4, steps 1 and 2). Found 2026-12-20 while recording
-this outcome; the resolution is the author's decision and nothing has been changed.
+The registration was sealed and committed under the identifier 092, which
+`claims/REGISTRY-ACCOUNTING.md` had reserved on 2026-11-20 for the T1 worked result. No
+registry row was added for SO-E1, and no fresh-session reread was done before sealing
+(AGENTS.md section 4, steps 1 and 2). Found 2026-12-20 while recording this outcome.
+
+Corrected 2026-12-20 on the author's instruction: the file is renamed to 093 with a dated
+amendment appended after the sealed text (commit `a00f407`), the change is disclosed in
+`prereg/SEAL-DISCLOSURES.json`, and the registry has a row for 093. The sealed text and
+the instrument still read 092 and are left unchanged. The skipped reread cannot be made
+up after the run; it stays on record as skipped.
