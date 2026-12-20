@@ -228,19 +228,81 @@ value $0.7887$. So here the cut bound and the best scheme found differ by
 $0.3660$, and the forced rules used so far do not place the price on either
 side of the cut bound.
 
-\paragraph{Registered questions.} (Q1) What is $C^*-2D$ for unrestricted
-block codes: is the cut bound attained by vector or time-shared coding, or
-is $2\sqrt3/3$ optimal? The baseline to beat is the exact linear program
-over all graph cuts, not hyperplane cuts alone. (Q2) Does some compatible
-price exceed $2D+0.7887$? A yes on Q2, with Q1 showing the classical bounds
-stop below it, is the T3 result. A proof that every compatible price is at
-most the projected-cut value on observation tensors is the negative result.
-(Q3) Is $H(T)\ge B_{\mathrm{cut}}$ for every observation tensor? This is
-not implied by the imported statements as read.
+\section{The classical cost of the XOR triad is the all-cuts program}
+\label{sec:exact}
 
-\paragraph{Not established here.} Three-terminal coding versus routing;
-optimality of the scalar scheme; any spectral bound beyond the restriction
-above; the preprint's proofs.
+Fix a network. Let $\mathrm{LP}$ be the least $\sum_e\ell_ez_e$ over
+capacities $z$ under which every single consumer has max-flow at least $1$
+from $s$ and every pair of consumers, taken as one sink, has max-flow at
+least $2$.
+
+\begin{proposition}[proof sketch, not yet independently reviewed]
+\label{prop:exact}
+On every fixed acyclic network, the coded cost of the XOR triad equals
+$\log_2 q\cdot\mathrm{LP}$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+The conditions are necessary by the cut-set argument of
+Proposition~\ref{prop:cut} applied to graph cuts. For sufficiency take
+rational $z$ and an integer $N$ with $Nz$ integral, and send $u\in\F^{2N}$
+over a large extension field $\F$ of $\F_2$ with a generic linear network
+code \cite{lyc}. Each consumer then receives a space of linear functionals
+of $u$ of dimension at least $N$, and each pair receives all of them.
+Choose $N$-dimensional subspaces $V_A,V_B,V_C$ of these in general
+position, so that they are pairwise complementary. Then $V_C$ is the graph
+of an isomorphism $g\colon V_A\to V_B$: there are bases $\alpha_i$ of
+$V_A$ and $\beta_i=g(\alpha_i)$ of $V_B$ with $\alpha_i+\beta_i\in V_C$.
+The source chooses $u$ with $\alpha_i(u)=a_i$ and $\beta_i(u)=b_i$, which
+is possible because the $2N$ functionals are independent. Consumer $C$
+reads $a_i+b_i$. Addition in $\F$ is bitwise XOR, so this serves $N$
+symbols over $\F$ at cost $N\sum_e\ell_ez_e$ per symbol of $\F$.
+\end{proof}
+
+Two consequences. First, by Lemma~\ref{lem:t1}, every compatible price of
+the XOR triad is at most the infimum of $\mathrm{LP}$ over networks: on this
+demand no spectral price can exceed the classical all-cuts bound, so
+hypothesis H2 fails here too, whatever the value of the price. Second, the
+argument uses only that three pairwise independent directions in a plane
+are equivalent under a change of basis. It breaks at four one-dimensional
+reads of a two-dimensional source, for example $a,\ b,\ a+b,\ a+2b$ over
+$\F_3$, where a generic code fixes the first three and leaves the fourth
+at an arbitrary cross-ratio. Whether the cut conditions remain sufficient
+there is not shown; it is the first demand on which a non-cut argument
+could matter, and so the natural next T3 candidate.
+
+\paragraph{Computation (experiment SO-E1).} The program $\mathrm{LP}$ and its
+one-bit multicast analogue were solved on finite site sets: the terminals,
+the Steiner points of the scalar schemes, and a square lattice of spacing
+$h$ in a fixed box, with every ordered pair of sites an arc. The
+predictions were sealed after the coarsest level and before the other two.
+\begin{center}
+\begin{tabular}{lllll}
+instance & sites & program value & scalar scheme & $B_{\mathrm{cut}}$\\\hline
+one bit to two receivers & 50, 170, 362 & 1.9318517 & 1.9318517 & 1.7071068\\
+XOR triad, $D=2$ & 71, 108, 229 & 5.1547005 & 5.1547005 & 4.8602223\\
+XOR triad, $D=4$ & 73, 110, 231 & 9.1547005 & 9.1547005 & 8.8222044
+\end{tabular}
+\end{center}
+At every level the value agrees with the scalar scheme to within $10^{-14}$,
+the optimal support is acyclic and its capacities are integers. Both sealed
+predictions pass. So on every site set tested coding does not improve on
+the Steiner tree for one bit to two receivers, and the XOR triad costs
+$2D+2\sqrt3/3$, which is $0.2945$ above the cut bound at $D=2$ and $0.3325$
+at $D=4$. These are floating-point solutions on finite site sets. Each
+value is an upper bound on the cost in the plane; that it is also the cost
+in the plane is supported, not proved.
+
+\paragraph{Open questions.} (Q1) Is the value of $\mathrm{LP}$ in the plane
+equal to the scalar scheme $2D+2\sqrt3/3$, as the computation suggests? A
+proof needs a dual certificate, not a finer lattice. (Q3) Is
+$H(T)\ge B_{\mathrm{cut}}$ for every observation tensor? This is not
+implied by the imported statements as read. (Q4) Are the cut conditions
+sufficient for four reads of a two-dimensional source?
+
+\paragraph{Not established here.} Optimality of the scalar schemes in the
+plane; any spectral bound beyond the restriction above; the preprint's
+proofs; Proposition~\ref{prop:exact} beyond a sketch.
 
 \begin{thebibliography}{9}
 \bibitem{oai} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of
@@ -252,6 +314,9 @@ minimum energy required for communication, \emph{IEEE Trans.\ Inf.\ Theory}
 \bibitem{xiahou} T.~Xiahou, Z.~Li, C.~Wu, J.~Huang, A geometric perspective
 to multiple-unicast network coding, \emph{IEEE Trans.\ Inf.\ Theory} 60(5),
 2014. (Known here from its abstract.)
+\bibitem{lyc} S.-Y.~R.~Li, R.~W.~Yeung, N.~Cai, Linear network coding,
+\emph{IEEE Trans.\ Inf.\ Theory} 49(2):371--381, 2003. (Cited from memory
+for the existence of generic linear codes on acyclic networks.)
 \bibitem{sif} J.~Uwitonze, J.~Huang, Y.~Ye, W.~Cheng, Z.~Li, Exact and
 heuristic algorithms for space information flow, \emph{PLoS ONE} 13(3),
 2018. (Source of the pentagram figures; known here from a summary.)
