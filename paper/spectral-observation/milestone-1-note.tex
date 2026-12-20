@@ -236,40 +236,76 @@ capacities $z$ under which every single consumer has max-flow at least $1$
 from $s$ and every pair of consumers, taken as one sink, has max-flow at
 least $2$.
 
-\begin{proposition}[proof sketch, not yet independently reviewed]
+\begin{proposition}[proof sketch; one fresh-context machine review, no human review]
 \label{prop:exact}
-On every fixed acyclic network, the coded cost of the XOR triad equals
-$\log_2 q\cdot\mathrm{LP}$.
+Let $q=2$. On every fixed acyclic network, the coded cost of the XOR triad
+equals $\mathrm{LP}$ per source symbol, and it is attained at a finite block
+length. The same holds for the reads $a,b,a+b$ over any $\F_q$, with the
+factor $\log_2 q$.
 \end{proposition}
 
 \begin{proof}[Sketch]
-The conditions are necessary by the cut-set argument of
-Proposition~\ref{prop:cut} applied to graph cuts. For sufficiency take
-rational $z$ and an integer $N$ with $Nz$ integral, and send $u\in\F^{2N}$
-over a large extension field $\F$ of $\F_2$ with a generic linear network
-code \cite{lyc}. Each consumer then receives a space of linear functionals
-of $u$ of dimension at least $N$, and each pair receives all of them.
-Choose $N$-dimensional subspaces $V_A,V_B,V_C$ of these in general
-position, so that they are pairwise complementary. Then $V_C$ is the graph
-of an isomorphism $g\colon V_A\to V_B$: there are bases $\alpha_i$ of
-$V_A$ and $\beta_i=g(\alpha_i)$ of $V_B$ with $\alpha_i+\beta_i\in V_C$.
-The source chooses $u$ with $\alpha_i(u)=a_i$ and $\beta_i(u)=b_i$, which
-is possible because the $2N$ functionals are independent. Consumer $C$
-reads $a_i+b_i$. Addition in $\F$ is bitwise XOR, so this serves $N$
-symbols over $\F$ at cost $N\sum_e\ell_ez_e$ per symbol of $\F$.
+\emph{Necessity.} The argument of Proposition~\ref{prop:cut}, with the
+forward edges of a graph cut in place of a hyperplane, shows that every cut
+with one consumer on the far side has capacity at least $1$ and every cut
+with two has capacity at least $2$, at every block length.
+
+\emph{Rational optimum.} The feasible set of $\mathrm{LP}$ is a pointed
+polyhedron whose constraints have $0/1$ coefficients, so the minimum is
+attained at a rational vertex whatever the lengths are. Take such a $z$ and
+an integer $N$ with $Nz$ integral.
+
+\emph{Ranks.} Send $u\in\F^{2N}$ over a large extension field $\F$ of
+$\F_2$ with a linear network code that is a linear dispersion: every set of
+sinks with max-flow $f$ receives a space of linear functionals of $u$ of
+rank $\min(2N,f)$. Such codes exist on acyclic networks over large
+fields \cite{lyc}; directly, for each of the six sink sets routing on
+edge-disjoint paths makes one minor of the transfer matrix nonzero, and the
+product of the six minors is a nonzero polynomial in the coding
+coefficients. So consumer $X$ receives a space $W_X$ of dimension at least
+$N$, and $W_X+W_Y$ is everything for each pair.
+
+\emph{Complementary subspaces.} There are $N$-dimensional
+$V_X\subseteq W_X$ that are pairwise complementary. For one pair, write
+$\dim W_A=N+d_A$, $\dim W_B=N+d_B$ and $I=W_A\cap W_B$, of dimension
+$d_A+d_B$; with $W_A=A'\oplus I$, $W_B=B'\oplus I$ and $I=I_1\oplus I_2$,
+$\dim I_1=d_B$, the spaces $A'\oplus I_1$ and $B'\oplus I_2$ are
+complementary. For all three, each condition $V_X\oplus V_Y=\F^{2N}$ is a
+nonempty open condition on a product of Grassmannians, which is
+irreducible, so the three hold together over a large enough field;
+enlarging the field preserves the ranks.
+
+\emph{Coding.} Then $V_C$ is the graph of an isomorphism
+$g\colon V_A\to V_B$: there are bases $\alpha_i$ of $V_A$ and
+$\beta_i=g(\alpha_i)$ of $V_B$ with $\alpha_i+\beta_i\in V_C$. The $2N$
+functionals $\alpha_i,\beta_i$ are independent, so the source can choose
+$u$ with $\alpha_i(u)=a_i$ and $\beta_i(u)=b_i$, and consumer $C$ reads
+$a_i+b_i$. With $\F=\F_{2^k}$ and a basis of $\F$ over $\F_2$, addition in
+$\F$ is bitwise XOR, so each of the $k$ coordinates is one instance of
+$(a,b,a\oplus b)$.
+
+\emph{Accounting.} Edge $e$ carries $Nz_e$ symbols of $\F$, that is
+$m_e=Nkz_e$ bits, and the block holds $Nk$ source symbols. The cost per
+source symbol is $\sum_e\ell_ez_e$.
 \end{proof}
 
 Two consequences. First, by Lemma~\ref{lem:t1}, every compatible price of
-the XOR triad is at most the infimum of $\mathrm{LP}$ over networks: on this
-demand no spectral price can exceed the classical all-cuts bound, so
-hypothesis H2 fails here too, whatever the value of the price. Second, the
-argument uses only that three pairwise independent directions in a plane
-are equivalent under a change of basis. It breaks at four one-dimensional
-reads of a two-dimensional source, for example $a,\ b,\ a+b,\ a+2b$ over
-$\F_3$, where a generic code fixes the first three and leaves the fourth
-at an arbitrary cross-ratio. Whether the cut conditions remain sufficient
-there is not shown; it is the first demand on which a non-cut argument
-could matter, and so the natural next T3 candidate.
+the XOR triad is at most $C^*$, the infimum of $\mathrm{LP}$ over networks,
+and $C^*$ is itself given by cut conditions on graphs. So on this demand a
+spectral price cannot certify anything that the graph cut-set bound does
+not. Whether the price exceeds the hyperplane bound $B_{\mathrm{cut}}$ of
+Proposition~\ref{prop:cut} remains open (Section~\ref{sec:xor}). Second,
+the argument uses the pair conditions and the fact that three pairwise
+complementary $N$-dimensional subspaces of a $2N$-dimensional space are
+equivalent under a change of basis. It does not extend to four
+one-dimensional reads of a two-dimensional source, for example
+$a,\ b,\ a+b,\ a+2b$ over $\F_3$: four pairwise complementary subspaces
+$V_A,V_B$, graph of $g$, graph of $g'$ have an invariant, the conjugacy
+class of $g^{-1}g'$ (the cross-ratio when $N=1$), and this demand needs
+$g^{-1}g'=2$. Whether the cut conditions remain sufficient there is not
+shown. Nor is it shown for demands with a repeated read, such as pattern~I
+$(a,a,b)$ of the calibration table. The four-read demand is taken as the
+next T3 candidate (experiment SO-E2).
 
 \paragraph{Computation (experiment SO-E1).} The program $\mathrm{LP}$ and its
 one-bit multicast analogue were solved on finite site sets: the terminals,
@@ -289,9 +325,11 @@ the optimal support is acyclic and its capacities are integers. Both sealed
 predictions pass. So on every site set tested coding does not improve on
 the Steiner tree for one bit to two receivers, and the XOR triad costs
 $2D+2\sqrt3/3$, which is $0.2945$ above the cut bound at $D=2$ and $0.3325$
-at $D=4$. These are floating-point solutions on finite site sets. Each
-value is an upper bound on the cost in the plane; that it is also the cost
-in the plane is supported, not proved.
+at $D=4$. These are floating-point solutions on finite site sets. The site
+sets are complete directed graphs, so Proposition~\ref{prop:exact} applies
+only because each optimal support was observed to be acyclic. Given that
+and the proposition, each value is an upper bound on the cost in the plane;
+that it is also the cost in the plane is supported, not proved.
 
 \paragraph{Open questions.} (Q1) Is the value of $\mathrm{LP}$ in the plane
 equal to the scalar scheme $2D+2\sqrt3/3$, as the computation suggests? A
@@ -302,7 +340,8 @@ sufficient for four reads of a two-dimensional source?
 
 \paragraph{Not established here.} Optimality of the scalar schemes in the
 plane; any spectral bound beyond the restriction above; the preprint's
-proofs; Proposition~\ref{prop:exact} beyond a sketch.
+proofs; Proposition~\ref{prop:exact} beyond a sketch checked once by a
+fresh-context machine reviewer.
 
 \begin{thebibliography}{9}
 \bibitem{oai} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of
