@@ -117,3 +117,15 @@ remaining reads.
 Level times sum to 29,463 seconds (8.2 hours) on one process; the last level (227 sites,
 51,076 arcs) took 17,576 seconds, about 60 percent of the total, and returned the same
 value and support as the 69-site level.
+
+## Correction, 2026-12-21: the GF(5) arm had no power at all
+
+The "Cross-ratio" item above says these supports could not have shown a cross-ratio
+obstruction and that the GF(5) arm's power "remains argued, not demonstrated". That
+understates it. For this demand a scalar code depends only on which edge directions are
+equal and which equal a read, so a code over GF(3) is a code over GF(5) on any network,
+and no scalar code can fail because of the cross-ratio. The GF(5) arm could not have
+returned `none` where GF(3) returned `found`, on any support. The sentence in the sealed
+registration that says it could is wrong; an amendment is appended there. No SO-E2
+verdict, value or score changes. The argument and its check are in
+`prereg/GO-P-2026-095-so-e3-fixed-networks.md` and `experiments/SO-E3-fixed-networks-NOTES.md`.

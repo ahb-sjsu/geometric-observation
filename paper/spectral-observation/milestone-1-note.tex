@@ -366,15 +366,39 @@ not monotone in $h$ because the lattices are not nested. As for SO-E1, these
 are floating-point solutions on finite site sets, one optimal support each,
 scalar codes only, scored by the session that registered them.
 
+\paragraph{Computation (experiment SO-E3) and a correction.} For this
+demand a scalar code assigns to each edge a direction, a point of the
+projective line over the field. A node holding two different directions
+may send any direction, a node holding one may only forward it, and a
+consumer needs two different directions or its own read. So whether an
+assignment is a code depends only on which directions are equal and which
+equal a read: a colouring condition with $q+1$ colours, four of them named.
+Two consequences follow. A code over $\F_3$ is a code over every field in
+which the four reads are distinct; and no scalar code can fail because of
+the cross-ratio of the reads. The $\F_5$ arm of SO-E2 therefore had no
+power, and the sentence in its registration that says otherwise is wrong
+(an amendment is appended there). What can differ between fields is the
+number of directions that are not reads. SO-E3 asked whether a fixed
+unit-capacity network can satisfy the cut conditions and still need such
+a direction, or have no scalar code. On all networks with $5$ and $6$
+internal nodes and in-degree at most $2$, and on $12{,}000$ sampled
+networks with $8$, $10$ and $12$ nodes, $2{,}662{,}252$ cut-satisfying
+instances in all, a code was found over $\F_3$, $\F_5$ and $\F_7$ in every
+case, each an explicit assignment checked by arithmetic. Both sealed
+predictions are confirmed. This may be a known fact about two-symbol
+sources and a small number of receivers; it was not looked up. The argument
+above was checked by one fresh-context machine reviewer and no human.
+
 \paragraph{Open questions.} (Q1) Is the value of $\mathrm{LP}$ in the plane
 equal to the scalar scheme $2D+2\sqrt3/3$, as the computation suggests? A
 proof needs a dual certificate, not a finer lattice. (Q3) Is
 $H(T)\ge B_{\mathrm{cut}}$ for every observation tensor? This is not
 implied by the imported statements as read. (Q4) Are the cut conditions
-sufficient for four reads of a two-dimensional source? SO-E2 found them
-sufficient on nine finite site sets, on supports that could not exhibit a
-cross-ratio obstruction; the question is open for fixed networks and for
-placements whose optimal support has no relay holding both symbols.
+sufficient for four reads of a two-dimensional source? For scalar codes
+the evidence is yes: SO-E2 found them sufficient on nine finite site sets,
+and SO-E3 on every fixed network tested. No scalar code can show a
+cross-ratio effect for this demand, so the question that remains is about
+block codes and about a proof.
 
 \paragraph{Not established here.} Optimality of the scalar schemes in the
 plane; any spectral bound beyond the restriction above; the preprint's
