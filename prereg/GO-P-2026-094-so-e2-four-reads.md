@@ -216,3 +216,35 @@ and the table arithmetic correct. It did not check the cut-bound quadrature, the
 irregular and collinear hub values, or run times. The changes to the script after the
 review (items 4 to 8) were not themselves reread by a fresh session; they are covered
 only by the smoke run above.
+
+## Amendment 2026-12-21: the GF(5) arm could not detect a cross-ratio effect
+
+Appended after the governed run was finished, scored and reported
+(`experiments/SO-E2-four-reads-NOTES.md`). The sealed text above is not edited.
+
+The section "Why this demand, and what the search can and cannot see" says of the GF(5)
+arm: "There the projective line has six points and these four have a fixed cross-ratio,
+so a scalar code can fail to exist because of it." **That sentence is wrong.** For this
+demand a scalar code puts a direction on each edge. A node that holds two different
+directions may send any direction, a node that holds one may only forward it, and a
+consumer needs two different directions or its own read. Whether an assignment is a code
+therefore depends only on which directions are equal to each other and which equal a
+read. It follows that a code over GF(3) is, with the same labels, a code over GF(5), and
+that no scalar code can fail because of the cross-ratio of the four reads, over any field
+and on any support. A `none` over GF(5) with `found` over GF(3), which the decision rules
+call "a candidate cross-ratio effect", could not have occurred.
+
+Consequences. The GF(5) arm had no power; its nine `found` verdicts carry no information
+beyond the GF(3) ones. The "Limits" section's "that arm's power to detect one is argued,
+not demonstrated" should read: it has none. No prediction, bar, verdict, value or score
+of this registration changes: P2 failed and P1 passed as reported. The motivation for the
+experiment in the note (four subspaces carry a cross-ratio) is a statement about block
+codes at most; no scalar search can test it for this demand.
+
+How it was found and checked: while designing GO-P-2026-095 (SO-E3) on 2026-12-21. The
+argument is in that registration; its cold reread by a fresh-context machine reviewer
+agreed with it, and no human has reviewed it. For 272 random small networks with a GF(3)
+code, the same labels were checked by direct arithmetic to be a code over GF(5) and
+GF(7). Found on the same occasion: `find_code` can exhaust its visit cap on a five-node
+network that has a code. No level of this registration was `capped`, and every `found`
+here was re-verified by simulation, so no result is affected.
