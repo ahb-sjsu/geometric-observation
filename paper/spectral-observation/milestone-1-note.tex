@@ -331,12 +331,50 @@ only because each optimal support was observed to be acyclic. Given that
 and the proposition, each value is an upper bound on the cost in the plane;
 that it is also the cost in the plane is supported, not proved.
 
+\paragraph{Computation (experiment SO-E2).} The four-read demand
+$a,\ b,\ a+b,\ a+2b$ was placed in the plane in four ways (a square of
+consumers with the source far below, the same square with the source inside,
+an irregular quadrilateral, four consumers on a line) and the all-cuts
+program, with requirement $1$ for each consumer and $2$ for each pair, was
+solved on site sets of the same kind, nine levels in all. On each optimal
+support an exhaustive search looked for a scalar linear code over $\F_3$ and,
+with the same read vectors, over $\F_5$. Two predictions were sealed before
+any level was solved. The primary one, that the program value equals the best
+scheme in which a hub receives both symbols, \emph{fails}: it holds only
+with the source inside the square, where every read goes direct.
+\begin{center}
+\begin{tabular}{lllll}
+placement & sites & program value & best hub & $B_{\mathrm{cut}}$\\\hline
+square, source below & 69, 109, 227 & 5.9907048, 5.9962452, 5.9907048 & 6.2309256 & 5.5448621\\
+square, source inside & 49, 86 & 2.9208096 & 2.9208096 & 2.8746184\\
+irregular & 97, 152 & 5.8110525, 5.8137628 & 5.9653418 & 5.3165036\\
+on a line & 126, 200 & 7.5591044, 7.5467209 & 7.5760695 & 6.5615528
+\end{tabular}
+\end{center}
+In the seven levels below the hub value the support has the same shape: the
+source sends the two symbols on two unit-capacity paths, each path serves one
+consumer, the paths meet at a relay, and that relay sends the other two
+reads. With the source below the square this costs
+$2\sqrt{5/2}+4\sqrt{1/2}=5.9907048$. The secondary prediction passes: a
+scalar code was found over $\F_3$ and over $\F_5$ at all nine levels, every
+support is acyclic with capacities equal to $1$. So on these nine site sets
+the cut conditions are sufficient for this demand, and the cost exceeds
+$B_{\mathrm{cut}}$ by between $0.046$ and $0.998$. No cross-ratio effect was
+seen, but none could have been: in each support the two reads not carried
+from the source are formed at a relay that holds both symbols. The values are
+not monotone in $h$ because the lattices are not nested. As for SO-E1, these
+are floating-point solutions on finite site sets, one optimal support each,
+scalar codes only, scored by the session that registered them.
+
 \paragraph{Open questions.} (Q1) Is the value of $\mathrm{LP}$ in the plane
 equal to the scalar scheme $2D+2\sqrt3/3$, as the computation suggests? A
 proof needs a dual certificate, not a finer lattice. (Q3) Is
 $H(T)\ge B_{\mathrm{cut}}$ for every observation tensor? This is not
 implied by the imported statements as read. (Q4) Are the cut conditions
-sufficient for four reads of a two-dimensional source?
+sufficient for four reads of a two-dimensional source? SO-E2 found them
+sufficient on nine finite site sets, on supports that could not exhibit a
+cross-ratio obstruction; the question is open for fixed networks and for
+placements whose optimal support has no relay holding both symbols.
 
 \paragraph{Not established here.} Optimality of the scalar schemes in the
 plane; any spectral bound beyond the restriction above; the preprint's
